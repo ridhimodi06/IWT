@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSE Department</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            line-height: 1.6;
+            color: rgb(60, 70, 80);
+        }
+
+        h1, h2, h3, h4 {
+            font-family: Georgia;
+            color: rgb(52, 73, 94);
+        }
+
+        h2 {
+            border-bottom: 3px solid rgb(127, 155, 181);
+            padding-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        a {
+            color: rgb(25, 87, 148);
+        }
+
+        #home {
+            background-color: rgb(232, 236, 240);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        #home h1 {
+            text-decoration: underline rgb(127, 155, 181) wavy 2px;
+            text-underline-offset: 8px;
+            letter-spacing: 2px;
+        }
+
+        #contact {
+            background-color: rgb(52, 73, 94);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        #contact a {
+            color: white;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .topbar {
+            background-color: rgb(52, 73, 94);
+            padding: 12px 20px;
+        }
+
+        .nav-link {
+            color: white;
+            margin-left: 14px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .btn {
+            color: white;
+            padding: 10px 24px;
+            border-radius: 6px;
+            text-decoration: none;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .2);
+        }
+
+        .btn-dark {
+            background-color: rgb(52, 73, 94);
+        }
+
+        .btn-blue {
+            background-color: rgb(25, 87, 148);
+        }
+
+        .grid {
+            display: grid;
+            gap: 14px;
+        }
+
+        .cols-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .cols-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .card {
+            padding: 14px;
+            background-color: rgb(247, 248, 249);
+            border-top: 4px solid rgb(52, 73, 94);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+        }
+
+        .card h3 {
+            margin-top: 0;
+        }
+
+        .faculty-card {
+            background-color: rgb(232, 236, 240);
+        }
+
+        .role {
+            color: rgb(25, 87, 148);
+            font-weight: bold;
+        }
+
+        .news-item {
+            background-color: rgb(247, 248, 249);
+            border-left: 4px solid rgb(52, 73, 94);
+            border-radius: 6px;
+            padding: 4px 14px;
+            margin-bottom: 12px;
+        }
+
+        .vision-box {
+            background-color: rgb(232, 236, 240);
+            border-radius: 12px;
+            padding: 4px 16px;
+        }
+
+        header nav a:hover {
+            color: rgb(127, 155, 181);
+        }
+
+        .btn.btn-blue {
+            margin-left: 8px;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+        }
+
+        .btn:active {
+            background-color: rgb(113, 31, 31);
+        }
+    
+
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <table width="100%">
+            <tr>
+                <td><strong style="color: white;">CSE DEPARTMENT</strong></td>
+                <td align="right">
+                    <nav >
+                        <a class="nav-link" href="#home">HOME</a>
+                        <a class="nav-link" href="#about">ABOUT</a>
+                        <a class="nav-link" href="#programs">PROGRAMS</a>
+                        <a class="nav-link" href="#faculty">FACULTY</a>
+                        <a class="nav-link" href="#news">NEWS</a>
+                        <a class="nav-link" href="#research">RESEARCH</a>
+                        <a class="nav-link" href="#contact">CONTACT</a>
+                    </nav>
+                </td>
+            </tr>
+        </table>
+    </header>
+
+    <main>
+
+        <section id="home">
+            <p>Welcome to</p>
+            <h1>Department of Computer Science and Engineering</h1>
+            <p>Innovation starts with a single line of code.</p>
+            <a class="btn btn-dark" href="#programs">PROGRAMS</a>
+            <a class="btn btn-blue" href="#applynow">APPLY</a>
+        </section>
+
+        <div class="container">
+
+            <section id="about">
+                <h2>About Us</h2>
+                <p>The Department of Computer Science and Engineering prepares students to become skilled engineers and problem solvers. We teach programming, software development, data and networks through classroom learning and hands-on lab work, so students are ready for both industry and higher studies.</p>
+
+                <aside class="vision-box">
+                    <h4>Our vision</h4>
+                    <p>To be a department known for quality education, innovation and responsible use of technology.</p>
+                    <h4>Our mission</h4>
+                    <p>To give students strong basics, practical skills and the confidence to build real projects.</p>
+                    <h4>What we offer</h4>
+                    <ul>
+                        <li>Modern computer labs</li>
+                        <li>Experienced faculty</li>
+                        <li>Projects and hackathons</li>
+                        <li>Placement support</li>
+                    </ul>
+                </aside>
+            </section>
+
+            <section id="programs">
+                <h2>Programs</h2>
+                <div class="grid cols-3">
+                    <article class="card">
+                        <h3>B.Tech CSE</h3>
+                        <p><em>4-year undergraduate degree</em></p>
+                        <p>Programming, data structures, databases, networks and software projects.</p>
+                        <a href="#applynow">Apply</a>
+                    </article>
+                    <article class="card">
+                        <h3>M.Tech CSE</h3>
+                        <p><em>2-year postgraduate degree</em></p>
+                        <p>Advanced topics in algorithms, machine learning and system design.</p>
+                        <a href="#applynow">Apply</a>
+                    </article>
+                    <article class="card">
+                        <h3>Ph.D.</h3>
+                        <p><em>Research degree</em></p>
+                        <p>Research in AI, data science and computer networks.</p>
+                        <a href="#applynow">Apply</a>
+                    </article>
+                </div>
+            </section>
+
+            <section id="faculty">
+                <h2>Faculty</h2>
+                <div class="grid cols-3">
+                    <article class="card faculty-card">
+                        <h3>Dr. Kuljeet Singh</h3>
+                        <p class="role">Head of Department</p>
+                        <p>Fundamentals of Computer Science</p>
+                    </article>
+                    <article class="card faculty-card">
+                        <h3>Dr. Swati</h3>
+                        <p class="role">Professor</p>
+                        <p>Mathematics</p>
+                    </article>
+                    <article class="card faculty-card">
+                        <h3>Dr. Harish Kumar</h3>
+                        <p class="role">Professor</p>
+                        <p>Information of Web Technology</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="news">
+                <h2>Latest News</h2>
+                <article class="news-item">
+                    <p><small>22 Oct 2026</small></p>
+                    <h3>Hackathon registrations are open</h3>
+                    <p>Register before the last date and form a team of up to four students.</p>
+                </article>
+                <article class="news-item">
+                    <p><small>15 Oct 2026</small></p>
+                    <h3>Guest lecture on machine learning</h3>
+                    <p>An industry expert will talk about how machine learning is used in real projects. Open to all students.</p>
+                </article>
+                <article class="news-item">
+                    <p><small>05 Oct 2026</small></p>
+                    <h3>New computer lab inaugurated</h3>
+                    <p>The new lab has modern systems for programming and networking practicals.</p>
+                </article>
+            </section>
+
+            <section id="research">
+                <h2>Research</h2>
+                <div class="grid cols-4">
+                    <article class="card faculty-card">
+                        <h3>AI and Machine Learning</h3>
+                        <p>Teaching computers to learn from data and make decisions.</p>
+                    </article>
+                    <article class="card faculty-card">
+                        <h3>Data Science</h3>
+                        <p>Finding useful patterns in large amounts of data.</p>
+                    </article>
+                    <article class="card faculty-card">
+                        <h3>Computer Networks</h3>
+                        <p>Faster, safer and more reliable ways for computers to communicate.</p>
+                    </article>
+                    <article class="card faculty-card">
+                        <h3>Web and Software Engineering</h3>
+                        <p>Better ways to design, build and test software.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="applynow">
+                <h2>Apply Now</h2>
+                <p>Admissions are open for B.Tech, M.Tech and Ph.D. programs. Contact the department office for the form and the last date.</p>
+            </section>
+
+        </div>
+    </main>
+
+    <footer id="contact">
+        <h2>Contact</h2>
+        <p><strong>Address:</strong> Department of CSE, Chitkara University, Rajpura</p>
+        <p><strong>Email:</strong> <a href="mailto:cse@chitkara.edu.in">cse@university.edu</a></p>
+        <p><strong>Phone:</strong> 79861 1****</p>
+        <p><strong>Office hours:</strong> Monday to Friday, 9:00 AM to 5:00 PM</p>
+        <p><small>2026 Department of Computer Science and Engineering</small></p>
+    </footer>
+
+</body>
+
+</html>
