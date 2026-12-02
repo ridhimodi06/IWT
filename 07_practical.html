@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        h5 { color: rgb(32, 26, 187); font-size: medium; }
+    </style>
+</head>
+
+<body>
+    <h1 align="center">STUDENT <font color="darkorange">REGISTRATION</font> FORM</h1>
+
+    <table style="border: 1px solid black; border-collapse: collapse;" width="100%">
+        <tr style="background-color: rgb(47, 28, 118);">
+            <th colspan="6" align="center" style="color: aliceblue;">STUDENT REGISTRATION</th>
+        </tr>
+        <tr style="background-color: rgb(47, 28, 118);">
+            <td colspan="6" align="center" style="color: aliceblue;">Fill in the details to create your account</td>
+        </tr>
+
+        <tr><td colspan="6"><h5>1. PERSONAL INFORMATION</h5></td></tr>
+        <tr>
+            <td colspan="3"><label for="name">Full Name</label></td>
+            <td colspan="3"><label for="dob">Date Of Birth</label></td>
+        </tr>
+        <tr>
+            <td colspan="3">
+                <input type="text" id="name" name="name" placeholder="Enter Name Here" style="width: 95%;" required minlength="3" maxlength="50" pattern="[A-Z, a-z ]">
+            </td>
+            <td colspan="3">
+                <input type="date" id="dob" name="dob" style="width: 95%;">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3"><label>Gender</label></td>
+            <td colspan="3"><label for="email">Email Address</label></td>
+        </tr>
+        <tr>
+            <td colspan="3">
+                <input type="radio" name="gender" id="male" value="male" required>
+                <label for="male">Male</label>
+                <input type="radio" name="gender" id="female" value="female">
+                <label for="female">Female</label>
+            </td>
+            <td colspan="3">
+                <input type="email" id="email" name="email" placeholder="Enter Your Email" style="width: 95%;" required>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3"><label for="phone">Phone Number</label></td>
+            <td colspan="3"><label for="nationality">Nationality</label></td>
+        </tr>
+        <tr>
+            <td colspan="3">
+                <input type="tel" id="phone" name="phone" placeholder="Enter Phone Number" style="width: 95%;"
+                    required pattern="[0-9]{10}" title="Enter 10 digits">
+            </td>
+            <td colspan="3">
+                <select name="nationality" id="nationality" required style="width: 95%;">
+                    <option value="" disabled selected hidden>Select Your Nationality</option>
+                    <option value="Indian">Indian</option>
+                    <option value="American">American</option>
+                    <option value="British">British</option>
+                    <option value="Australian">Australian</option>
+                    <option value="Sri Lankan">Sri Lankan</option>
+                    <option value="Other">Other</option>
+                </select>
+            </td>
+        </tr>
+
+        <tr><td colspan="6"><h5>2. ACADEMIC INFORMATION</h5></td></tr>
+        <tr>
+            <td colspan="3"><label for="course">Course</label></td>
+            <td colspan="3"><label for="year">Year of Admission</label></td>
+        </tr>
+        <tr>
+            <td colspan="3">
+                <select name="course" id="course" required style="width: 95%;">
+                    <option value="">Select Your Course</option>
+                    <option value="B.Tech">B.Tech</option>
+                    <option value="BCA">BCA</option>
+                    <option value="MBBS">MBBS</option>
+                    <option value="B.Sc Nursing">B.Sc Nursing</option>
+                    <option value="Pharmacy">Pharmacy</option>
+                    <option value="BBA">BBA</option>
+                    <option value="MBA">MBA</option>
+                </select>
+            </td>
+            <td colspan="3">
+                <input type="number" id="year" name="year" style="width: 95%;"
+                    required min="1990" max="2026" value="2026">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3"><label for="department">Department</label></td>
+            <td colspan="3"><label for="school">Previous School</label></td>
+        </tr>
+        <tr>
+            <td colspan="3">
+                <select name="department" id="department" required style="width: 95%;">
+                    <option value="">Select Your Department</option>
+                    <option value="CSE">Computer Science; Engineering</option>
+                    <option value="ECE">Electronics; Communication</option>
+                    <option value="ME">Mechanical Engineering</option>
+                    <option value="CE">Civil Engineering</option>
+                    <option value="Medical">Medical Sciences</option>
+                    <option value="Management">Management</option>
+                </select>
+            </td>
+            <td colspan="3">
+                <input type="text" id="school" name="school" placeholder="Enter school/college name" style="width: 95%;" required minlength="3" maxlength="100">
+            </td>
+        </tr>
+
+        <tr><td colspan="6"><h5>3. ADDRESS INFORMATION</h5></td></tr>
+        <tr><td colspan="6"><label for="address">Address</label></td></tr>
+        <tr>
+            <td colspan="6">
+                <input type="text" id="address" name="address" placeholder="Enter Address Here" style="width: 99%;"required minlength="10" maxlength="150">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2"><label for="state">State</label></td>
+            <td colspan="2"><label for="city">City</label></td>
+            <td colspan="2"><label for="pincode">Pin Code</label></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <select name="state" id="state" required style="width: 95%;">
+                    <option value="">Select State Here</option>
+                    <option value="Punjab">Punjab</option>
+                    <option value="Haryana">Haryana</option>
+                    <option value="Himachal Pradesh">Himachal Pradesh</option>
+                    <option value="Chandigarh">Chandigarh</option>
+                </select>
+            </td>
+            <td colspan="2">
+                <select name="city" id="city" required style="width: 95%;">
+                    <option value="">Select City Here</option>
+                    <optgroup label="Punjab">
+                        <option value="Rajpura">Rajpura</option>
+                        <option value="Patiala">Patiala</option>
+                        <option value="Mohali">Mohali</option>
+                        <option value="Sangrur">Sangrur</option>
+                        <option value="Ludhiana">Ludhiana</option>
+                    </optgroup>
+                    <optgroup label="Haryana">
+                        <option value="Ambala">Ambala</option>
+                        <option value="Panchkula">Panchkula</option>
+                        <option value="Karnal">Karnal</option>
+                    </optgroup>
+                    <optgroup label="Himachal Pradesh">
+                        <option value="Shimla">Shimla</option>
+                        <option value="Solan">Solan</option>
+                        <option value="Manali">Manali</option>
+                    </optgroup>
+                    <optgroup label="Chandigarh">
+                        <option value="Chandigarh">Chandigarh</option>
+                    </optgroup>
+                </select>
+            </td>
+            <td colspan="2">
+                <input type="text" id="pincode" name="pincode" placeholder="Enter Pin code" style="width: 95%;"required pattern="[0-9]{6}" title="Enter 6 digits">
+            </td>
+        </tr>
+
+        <tr><td colspan="6"><h5>4. ACCOUNT INFORMATION</h5></td></tr>
+        <tr>
+            <td colspan="2"><label for="username">Username</label></td>
+            <td colspan="2"><label for="password">Password</label></td>
+            <td colspan="2"><label for="confirm">Confirm Password</label></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <input type="text" id="username" name="username" placeholder="Enter Username" style="width: 95%;" required minlength="6" maxlength="15">
+            </td>
+            <td colspan="2">
+                <input type="password" id="password" name="password" placeholder="Enter Password" style="width: 95%;" required minlength="8" maxlength="20">
+            </td>
+            <td colspan="2">
+                <input type="password" id="confirm" name="confirm" placeholder="Re-enter Password" style="width: 95%;" required minlength="8" maxlength="20">
+            </td>
+        </tr>
+
+        <tr><td colspan="6"><h5>5. UPLOAD DOCUMENTS</h5></td></tr>
+        <tr>
+            <td colspan="3"><label for="photo">Upload Photo</label></td>
+            <td colspan="3"><label for="idproof">ID Proof (optional)</label></td>
+        </tr>
+        <tr>
+            <td colspan="3"><input type="file" id="photo" name="photo" accept=".jpg,.jpeg,.png" required></td>
+            <td colspan="3"><input type="file" id="idproof" name="idproof" accept=".jpg,.jpeg,.png,.pdf"></td>
+        </tr>
+        <tr>
+            <td colspan="6">
+                <input type="checkbox" name="terms" id="terms" required>
+                <label for="terms">I agree to the <font color="blue">terms and conditions.</font></label>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="6" align="center">
+                <input type="submit" value="Register">
+                <input type="reset" value="Reset">
+            </td>
+        </tr>
+    </table>
+    </form>
+</body>
+
+</html>
