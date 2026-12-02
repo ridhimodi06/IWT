@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Profile Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0 30px 30px 30px;
+            font-family: Arial;
+            background-color: rgb(248, 234, 219);
+            color: rgb(28, 40, 39);
+        }
+
+        h1, h2, h3 {
+            font-family: Georgia;
+        }
+
+        #home {
+            text-align: center;
+            margin: 25px 0;
+            font-size: 38px;
+            letter-spacing: 3px;
+            text-decoration: underline rgb(212, 77, 28) wavy 2px;
+            text-underline-offset: 8px;
+        }
+
+        .accent {
+            color: darkorange;
+        }
+
+        h3.card-title {
+            color: rgb(105, 1, 41);
+            margin-top: 11px;
+        }
+
+        .navbar {
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, .3);
+        }
+
+        .nav-link {
+            display: block;
+            padding: 12px 18px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .nav-link:hover {
+            background-color: rgb(212, 77, 28);
+            border-radius: 12px;
+        }
+
+        .nav-link:active {
+            background-color: rgb(113, 31, 31);
+        }
+
+        .hero {
+            margin-bottom: 30px;
+            border-radius: 16px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, .2);
+        }
+
+        .hero-img {
+            border-radius: 50%;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, .3);
+        }
+
+        .hero-name {
+            color: rgb(113, 31, 31);
+            text-transform: uppercase;
+            margin: 0;
+        }
+
+        .hero-role {
+            margin: 4px 0;
+        }
+
+        .hero-place {
+            margin: 4px 0 14px 0;
+            font-style: italic;
+            font-weight: normal;
+        }
+
+        fieldset {
+            margin-bottom: 30px;
+            padding: 15px 25px;
+            border: 2px solid rgb(39, 87, 84);
+            border-radius: 12px;
+            background-color: #fffdf8;
+        }
+
+        legend {
+            color: rgb(105, 1, 41);
+            font-family: Georgia;
+            font-size: 32px;
+            text-align: center;
+            text-transform: uppercase;
+            padding: 0 15px;
+        }
+
+        .section-title {
+            text-align: center;
+            color: rgb(23, 51, 48);
+            margin: 20px 0 10px 0;
+        }
+
+        .tagline {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            padding: 15px 20px;
+            background-color: white;
+            border-top: 4px solid rgb(212, 77, 28);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+        }
+
+        .card:hover {
+             transform: scale(1.03); /* makes text grow 3% */
+        }
+
+        .hobby-cricket { border-top-color: rgb(49, 80, 19); }
+        .hobby-music   { border-top-color: rgb(80, 34, 19); }
+        .hobby-books   { border-top-color: rgb(27, 19, 80); }
+        .hobby-series  { border-top-color: rgb(79, 80, 19); }
+
+        .card.wide {
+            grid-column: span 2;
+        }
+
+
+        .back-top {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .back-link {
+            color: rgb(39, 87, 84);
+            font-weight: bold;
+        }
+         
+      
+    </style>
+</head>
+
+<body>
+    <h1 id="home"><span class="accent">PERSONAL</span> PROFILE PAGE</h1>
+
+    <nav>
+        <table class="navbar" width="100%" cellpadding="0" cellspacing="0" bgcolor="#275754">
+            <tr>
+                <td align="center"><a class="nav-link" href="#home">HOME</a></td>
+                <td align="center"><a class="nav-link" href="#personal-information">PERSONAL INFORMATION</a></td>
+                <td align="center"><a class="nav-link" href="#hometown">HOMETOWN</a></td>
+                <td align="center"><a class="nav-link" href="#hobbies">HOBBIES</a></td>
+                <td align="center"><a class="nav-link" href="#goals-and-academics">GOALS AND ACADEMICS</a></td>
+            </tr>
+        </table>
+    </nav>
+
+    <table class="hero" width="100%" cellpadding="25" cellspacing="0" bgcolor="#fffaf0">
+        <tr>
+            <td valign="middle">
+                <h1 class="hero-name">Ridhi Modi</h1>
+                <h2 class="hero-role">B.Tech Computer Science Student</h2>
+                <h3 class="hero-place">Sunam, Sangrur, Punjab, India</h3>
+                <p>Hi, I'm Ridhi, a Computer Science student at the start of my degree.</p>
+                <p>I'm drawn to programming and just as much to the satisfaction of working through problems in
+                    mathematics and physics.</p>
+                <p>I'm currently learning C and web development. I'd like to build software that makes a real
+                    difference to the people who use it, and this site offers a brief introduction to who I am along
+                    the way.</p>
+                <p><a style="color: rgb(105, 1, 41); font-weight: bold;" href="mailto:ridhi0481.becse26@chitkara.edu.in">ridhi0481.becse26@chitkara.edu.in</a></p>
+                <p><a style="color: rgb(39, 87, 84);" href="tel:+91798611">+91 798611****</a></p>
+            </td>
+            <td valign="middle" align="center" width="30%">
+                <img class="hero-img" src="https://i.pinimg.com/736x/1d/ec/e2/1dece2c8357bdd7cee3b15036344faf5.jpg" alt="Photo of Ridhi" width="250">
+            </td>
+        </tr>
+    </table>
+
+    <fieldset id="personal-information">
+        <legend>Personal Details</legend>
+        <table width="100%" cellpadding="10" cellspacing="0">
+            <tr>
+                <td>Full Name</td>
+                <td>Ridhi Modi</td>
+            </tr>
+            <tr>
+                <td>Date Of Birth</td>
+                <td>6 February 2008</td>
+            </tr>
+            <tr>
+                <td>Home Town</td>
+                <td>Sunam</td>
+            </tr>
+            <tr>
+                <td>Studying</td>
+                <td>B.Tech Computer Science</td>
+            </tr>
+            <tr>
+                <td>Email</td>
+                <td><a style="color: rgb(105, 1, 41); font-weight: bold;" href="mailto:ridhi0481.becse26@chitkara.edu.in">ridhi0481.becse26@chitkara.edu.in</a></td>
+            </tr>
+        </table>
+
+        <h1 class="section-title">FAMILY</h1>
+        <table width="100%" cellpadding="10" cellspacing="0">
+            <tr>
+                <td>Father</td>
+                <td>Vishal Modi</td>
+                <td>Businessman</td>
+            </tr>
+            <tr>
+                <td>Mother</td>
+                <td>Gitanjali Modi</td>
+                <td>Home Maker</td>
+            </tr>
+            <tr>
+                <td>Brother</td>
+                <td>Archit Modi</td>
+                <td>Freelancer and associate</td>
+            </tr>
+        </table>
+    </fieldset>
+
+    <fieldset id="hometown">
+        <legend>Sunam</legend>
+        <p class="tagline">A historic town in Sangrur district, Punjab.</p>
+
+        <table width="100%" cellpadding="10" cellspacing="0">
+            <tr>
+                <td valign="middle">
+                    <h3 class="card-title">Birthplace Of Shaheed Udham Singh</h3>
+                    <p>In 2006 the Punjab government renamed the town Sunam Udham Singh Wala. The
+                        railway station carries the same name today, so every traveller who arrives here is reminded
+                        of the hero born in this town.</p>
+                    <p>The new name keeps the memory of Shaheed Udham Singh alive on maps, on tickets and on the lips
+                        of people who say it every day. For the people of Sunam, it is more than a label. It reminds
+                        them that a boy from this small town became one of India's most fearless freedom fighters.</p>
+                </td>
+                <td valign="middle" align="center" width="35%">
+                    <img style="border: 4px solid rgb(212, 77, 28); border-radius: 12px;" src="sunam.png" alt="sunam" width="300">
+                </td>
+            </tr>
+        </table>
+
+        <div class="grid">
+            <div class="card">
+                <h3 class="card-title">An old town with a long record</h3>
+                <p>Sunam is not a new settlement. It is listed in the Ain-i-Akbari, the sixteenth-century
+                    administrative record of Akbar's empire, which shows that the town has mattered for
+                    centuries.</p>
+                <p>Its past is also shaped by a mixed community. Before Partition, Sunam had a largely Muslim
+                    population, and the shrine of Peer Banna Banoi still reflects that older heritage.</p>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">Peer Banna Banoi</h3>
+                <p>Peer Banna Banoi is an Islamic shrine in Sunam. Before Partition, the town's population was
+                    mostly Muslim, and a local legend says that five more peers would have made it the first
+                    "Peergah" of the region, with a hundred peers.</p>
+                <p>Today only about fifteen Muslim families remain in Sunam, so the shrine is an important
+                    reminder of the town's older heritage.</p>
+            </div>
+
+            <div class="card wide">
+                <h3 class="card-title">A busy trading town</h3>
+                <p>Sunam is a busy trading town with a grain market, a wholesale cloth market, a wholesale
+                    utensils market and the Sarafa Bazar, where gold jewellers sell their work. Naya Bazaar and
+                    Peeran Wala Gate are its main bazaars.</p>
+                <p>Farmers bring their crops to the local agricultural market, and the town lies on the
+                    Ludhiana-Hisar railway line, about 13 km from Sangrur, so goods and people travel easily.</p>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset id="hobbies">
+        <legend>Hobbies</legend>
+        <p class="tagline">Things I enjoy in my free time</p>
+
+        <div class="grid">
+            <div class="card hobby-cricket">
+                <h3 class="card-title">WATCHING CRICKET</h3>
+                <p>Match days are my favourite days.</p>
+            </div>
+            <div class="card hobby-music">
+                <h3 class="card-title">LISTENING TO MUSIC</h3>
+                <p>It helps to relax.</p>
+            </div>
+            <div class="card hobby-books">
+                <h3 class="card-title">READING BOOKS</h3>
+                <p>I like reading novels.</p>
+            </div>
+            <div class="card hobby-series">
+                <h3 class="card-title">WATCHING SERIES</h3>
+                <p>I love watching thrillers and true crime.</p>
+            </div>
+        </div>
+    </fieldset>
+
+    <fieldset id="goals-and-academics">
+        <legend>Goals and Academics</legend>
+        <div>
+            <div>
+                <h3 class="card-title">GOALS</h3>
+                <p>In the short term, I aim to master the fundamentals of programming, build my
+                    first real website, and grow comfortable solving problems independently through steady, daily
+                    practice. I also wish to keep my mathematical foundations strong, and above all to perform
+                    well in every semester while building habits of discipline and consistency.</p>
+                <p>Looking further ahead, I aspire to grow into a skilled and thoughtful software engineer, one
+                    who builds reliable technology that makes everyday life a little simpler for people. I hope to
+                    keep learning throughout my career, to approach difficult problems with patience and
+                    curiosity, and to guide others who are just beginning their own journeys, much as others have
+                    guided mine. Along the way, I would also love to write a book of my own someday.</p>
+            </div>
+            <div>
+                <h3 class="card-title">ACADEMICS</h3>
+                <p>My academic journey began in Sunam, where I completed my 10th at DAV School. I then did my
+                    12th at SVM Cheema, and these years laid the foundation for everything I am learning now.</p>
+                <p>Today I am a first-year B.Tech student in Computer Science at Chitkara University. I am
+                    studying C programming, the fundamentals of computer science, web technologies, and linear
+                    algebra and calculus, which together are shaping how I think, solve problems and write code.
+                </p>
+            </div>
+        </div>
+    </fieldset>
+
+    <p class="back-top"><a class="back-link" href="#home">&#8593; Back to top</a></p>
+</body>
+
+</html>
