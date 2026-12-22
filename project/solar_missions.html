@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOLAR CHRONICLES — BEYOND | An ISRO Odyssey</title>
+
+  <style>
+    :root {
+      --bg-obsidian: rgb(5, 6, 10);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --solar-gold: rgb(245, 175, 75);
+      --emerald: rgb(72, 199, 142);
+      --coral: rgb(235, 105, 85);
+      --text-main: rgb(248, 250, 252);
+      --text-muted: rgb(168, 178, 196);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes targetSpotlight {
+      0%   { background-color: rgba(245, 175, 75, 0.14); border-radius: 20px; }
+      100% { background-color: transparent; }
+    }
+
+    /* Ambient Solar Glow */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -160px;
+      right: -120px;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, rgba(245, 165, 75, 0.14) 0%, rgba(235, 105, 85, 0.04) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* TOP NAVIGATION BAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      padding: 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(5, 6, 10, 0.84);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 30;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: var(--text-main);
+    }
+
+    .nav-sub {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--solar-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding-bottom: 6px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--solar-gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease-out;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    /* HERO BANNER WITH REAL SOLAR IMAGE */
+    .hero-banner {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 105px auto 0 auto;
+      padding: 0 36px;
+      animation: fadeUp 0.7s ease-out both;
+    }
+
+    .hero-visual-box {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(245, 175, 75, 0.28);
+      background: linear-gradient(90deg, rgba(5, 6, 10, 0.94) 38%, rgba(5, 6, 10, 0.28) 100%),
+                  url('https://cdn.mos.cms.futurecdn.net/VeYVkBHWAu9a2Zi4rYxXt7-970-80.jpg.webp') right center/cover no-repeat;
+      padding: 46px 44px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .back-link {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--solar-gold);
+      text-decoration: none;
+      margin-bottom: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .back-link:hover {
+      transform: translateX(-5px);
+    }
+
+    .hero-visual-box h1 {
+      font-size: 46px;
+      letter-spacing: 7px;
+      margin-bottom: 10px;
+    }
+
+    .hero-tagline {
+      font-size: 14.5px;
+      color: rgb(215, 222, 235);
+      max-width: 540px;
+      margin-bottom: 26px;
+      line-height: 1.6;
+    }
+
+    /* JUMP PILLS */
+    .jump-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .jump-pills a {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .jump-pills a:hover {
+      transform: translateY(-2px);
+    }
+
+    .pill-success { color: var(--emerald); border: 1px solid rgba(72, 199, 142, 0.45); background: rgba(72, 199, 142, 0.12); }
+    .pill-setback { color: var(--coral); border: 1px solid rgba(235, 105, 85, 0.45); background: rgba(235, 105, 85, 0.12); }
+    .pill-facts   { color: var(--solar-gold); border: 1px solid rgba(245, 175, 75, 0.45); background: rgba(245, 175, 75, 0.12); }
+
+    /* MAIN CONTENT */
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 36px 110px 36px;
+    }
+
+    .topic-block {
+      scroll-margin-top: 90px;
+      padding: 64px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      animation: fadeUp 0.8s ease-out both;
+    }
+
+    .topic-block:target {
+      animation: targetSpotlight 1.8s ease-out;
+    }
+
+    .topic-block:last-child { border-bottom: none; }
+
+    .topic-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      color: var(--bg-obsidian);
+    }
+
+    .badge-success { background-color: var(--emerald); }
+    .badge-setback { background-color: var(--coral); }
+    .badge-facts   { background-color: var(--solar-gold); }
+
+    .topic-block h2 {
+      font-size: 30px;
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+    }
+
+    .topic-short-sub {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    /* COMPACT VISUAL STATS STRIP */
+    .quick-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .stat-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(72, 199, 142, 0.25);
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      letter-spacing: 1px;
+    }
+
+    .stat-chip strong { color: var(--emerald); }
+
+    /* PHOTO-RICH CLICKABLE CARDS (FIXED UNIFORM SIZE) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .clickable-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      background: rgba(16, 20, 30, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .clickable-card:hover {
+      transform: translateY(-7px);
+    }
+
+    .card-success:hover { border-color: var(--emerald); box-shadow: 0 16px 36px rgba(72, 199, 142, 0.18); }
+    .card-setback:hover { border-color: var(--coral); box-shadow: 0 16px 36px rgba(235, 105, 85, 0.18); }
+    .card-facts:hover   { border-color: var(--solar-gold); box-shadow: 0 16px 36px rgba(245, 175, 75, 0.18); }
+
+    /* Card Top Picture Container — Uniform 155px Height */
+    .card-media {
+      position: relative;
+      height: 155px;
+      width: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at center, rgb(18, 24, 38) 0%, rgb(6, 8, 14) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transition: transform 0.55s ease;
+    }
+
+    /* Smart Focal Framing Helpers so main subject is always centered */
+    .card-media img.focus-top    { object-position: center 22%; }
+    .card-media img.focus-bottom { object-position: center 78%; }
+    .card-media img.fit-full     {
+      object-fit: contain;
+      padding: 6px;
+    }
+
+    .clickable-card:hover .card-media img {
+      transform: scale(1.07);
+    }
+
+    .media-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(5, 6, 10, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      z-index: 2;
+    }
+
+    .card-body {
+      padding: 22px 22px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-grow: 1;
+    }
+
+    .card-body h3 {
+      font-size: 15.5px;
+      letter-spacing: 1.8px;
+      margin-bottom: 8px;
+    }
+
+    .card-body p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .card-footer {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .card-footer span:last-child {
+      transition: transform 0.3s ease;
+    }
+
+    .clickable-card:hover .card-footer span:last-child {
+      transform: translateX(5px);
+    }
+
+    .card-success .card-footer { color: var(--emerald); }
+    .card-setback .card-footer { color: var(--coral); }
+    .card-facts .card-footer   { color: var(--solar-gold); }
+
+    /* FOOTER */
+    .page-footer {
+      text-align: center;
+      padding: 36px 20px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 10px;
+      letter-spacing: 3.5px;
+      color: rgb(135, 145, 162);
+    }
+
+    @media (max-width: 900px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .hero-visual-box h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="navbar">
+    <a href="03.html" class="nav-brand">
+      <span class="nav-logo">BEYOND</span>
+      <span class="nav-sub">/ ISRO</span>
+    </a>
+    <div class="nav-links">
+      <a href="03.html">HOME</a>
+      <a href="solar.html" class="active">SOLAR</a>
+      <a href="04_moon.html">MOON</a>
+      <a href="orbit.html">ORBIT</a>
+      <a href="mars.html">MARS</a>
+      <a href="earth.html">EARTH</a>
+    </div>
+  </nav>
+
+  <!-- VISUAL HERO HEADER -->
+  <header class="hero-banner">
+    <div class="hero-visual-box">
+      <a href="solar.html#details" class="back-link">&larr; BACK TO SOLAR OVERVIEW</a>
+      <h1>SOLAR CHRONICLES</h1>
+      <p class="hero-tagline">Click any card below to jump directly to its full scientific record, mission telemetry, and visual breakdown.</p>
+
+      <div class="jump-pills">
+        <a href="#success" class="pill-success">01. ADITYA-L1</a>
+        <a href="#setback" class="pill-setback">02. SETBACKS</a>
+        <a href="#facts" class="pill-facts">03. FUN FACTS</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="content-wrapper">
+
+    <!-- ===================================== -->
+    <!-- SECTION 01: ADITYA-L1 OBSERVATORY     -->
+    <!-- ===================================== -->
+    <section id="success" class="topic-block">
+      <span class="topic-badge badge-success">01 / SUCCESSFUL MISSION</span>
+      <h2>ADITYA-L1 OBSERVATORY</h2>
+      <p class="topic-short-sub">India’s first space-based solar telescope watching the Sun 24/7 without a single eclipse.</p>
+
+      <!-- QUICK VISUAL CHIPS -->
+      <div class="quick-pills-row">
+        <div class="stat-chip">🚀 <strong>PSLV-C57</strong> Launch</div>
+        <div class="stat-chip">📍 <strong>1.5M KM</strong> L1 Halo Orbit</div>
+        <div class="stat-chip">🛰️ <strong>7 Payloads</strong> Onboard</div>
+        <div class="stat-chip">☀️ <strong>24/7</strong> Non-Stop View</div>
+      </div>
+
+      <!-- 3 CLICKABLE PHOTO CARDS -->
+      <div class="cards-grid">
+        <a href="solar_details.html#l1-orbit" class="clickable-card card-success">
+          <div class="card-media">
+            <img class="fit-full" src="https://www.eoportal.org/api/cms/documents/163813/1990779/Aditya-L1+Mission+Trajectory.jpg/8411063b-d48f-9708-c29c-5e11eaa1080e?version=1.0&t=1746640664764&imagePreview=1" alt="Aditya-L1 L1 Orbit Trajectory">
+            <span class="media-tag">RECORD 01</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>1.5M KM L1 ORBIT</h3>
+              <p>Parked where Earth &amp; Sun gravity balance out for an uninterrupted solar view.</p>
+            </div>
+            <div class="card-footer">
+              <span>OPEN RECORD 01</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="solar_details.html#payloads" class="clickable-card card-success">
+          <div class="card-media">
+            <img class="focus-top" src="https://static.pib.gov.in/WriteReadData/userfiles/image/image002UMWP.jpg" alt="Aditya-L1 Payloads">
+            <span class="media-tag">RECORD 02</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>7 SCIENTIFIC PAYLOADS</h3>
+              <p>Seven Indian-built cameras &amp; sensors tracking solar flares and magnetic storms.</p>
+            </div>
+            <div class="card-footer">
+              <span>OPEN RECORD 02</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="solar_details.html#discoveries" class="clickable-card card-success">
+          <div class="card-media">
+            <img class="fit-full" src="https://www.nasa.gov/wp-content/uploads/2026/02/sdo-02-04-26-1216ut-x4-131-171-v3.jpg" alt="Full Disk Solar Observations">
+            <span class="media-tag">RECORD 03</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>24/7 SUN OBSERVATIONS</h3>
+              <p>First full-disk UV images of the Sun and early warnings for Earth’s power grids.</p>
+            </div>
+            <div class="card-footer">
+              <span>OPEN RECORD 03</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- SECTION 02: SETBACK & REDESIGN        -->
+    <!-- ===================================== -->
+    <section id="setback" class="topic-block">
+      <span class="topic-badge badge-setback">02 / SETBACK &amp; REDESIGN</span>
+      <h2>EARLY FAILURES &amp; RETHINK</h2>
+      <p class="topic-short-sub">How early glitches and shadow blackouts pushed ISRO to build a bolder deep-space mission.</p>
+
+      <div class="cards-grid">
+        <a href="solar_details.html#1975-loss" class="clickable-card card-setback">
+          <div class="card-media">
+            <img class="fit-full" src="https://www.csre.iitb.ac.in/isro/arya.jpg" alt="Aryabhata 1975 Satellite">
+            <span class="media-tag">RECORD 04</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>1975 POWER LOSS</h3>
+              <p>Aryabhata’s solar X-ray sensor went silent after just 4 days due to a power glitch.</p>
+            </div>
+            <div class="card-footer">
+              <span>OPEN RECORD 04</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="solar_details.html#800km-scrapped" class="clickable-card card-setback">
+          <div class="card-media">
+            <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQbt2Lgm5xSSjyWEEeDvBnP62DKYxbJS8Ea_laWxtTzHwSPby41hsxxmlZP2Nk" alt="Earth Shadow Eclipse">
+            <span class="media-tag">RECORD 05</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>800 KM PLAN SCRAPPED</h3>
+              <p>Earth’s shadow would have blocked the Sun every 45 minutes—so ISRO cancelled it.</p>
+            </div>
+            <div class="card-footer">
+              <span>OPEN RECORD 05</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="solar_details.html#l1-upgrade" class="clickable-card card-setback">
+          <div class="card-media">
+            <img class="focus-top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEUKSHQujLeUtzxBm3dxs8_XBCdaA5iIoLNQUjy1t--mTo25vYIMxoGBhGdW4" alt="PSLV-C57 Rocket Liftoff">
+            <span class="media-tag">RECORD 06</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>L1 DEEP-SPACE UPGRADE</h3>
+              <p>Rebuilt from a tiny 1-camera probe into a 1,475 kg deep-space solar observatory.</p>
+            </div>
+            <div class="card-footer">
+              <span>OPEN RECORD 06</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- SECTION 03: SOLAR CURIOSITIES         -->
+    <!-- ===================================== -->
+    <section id="facts" class="topic-block">
+      <span class="topic-badge badge-facts">03 / SOLAR CURIOSITIES</span>
+      <h2>WONDERS OF THE SUN</h2>
+      <p class="topic-short-sub">Weird physics and real events from our closest star.</p>
+
+      <div class="cards-grid">
+        <a href="solar_details.html#corona-paradox" class="clickable-card card-facts">
+          <div class="card-media">
+            <img class="fit-full" src="https://www.nasa.gov/wp-content/uploads/2018/08/eclipsedruckmuller.jpg?resize=1024,734" alt="Solar Corona Streamers">
+            <span class="media-tag">RECORD 07</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>CORONA HEAT PARADOX</h3>
+              <p>The Sun’s outer halo is 200x hotter than its 5,500°C surface—like ice heating a campfire.</p>
+            </div>
+            <div class="card-footer">
+              <span>OPEN RECORD 07</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="solar_details.html#light-delay" class="clickable-card card-facts">
+          <div class="card-media">
+            <img class="focus-top" src="https://media.istockphoto.com/id/2236541816/photo/sunrise-over-planet-earth-with-city-lights-from-space.jpg?s=612x612&w=0&k=20&c=i-epR33xT9UcJUUvL1IuZXVnghU3WY7MPuNzPICIegU=" alt="Sunlight Over Earth">
+            <span class="media-tag">RECORD 08</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>8M 20S LIGHT DELAY</h3>
+              <p>Sunlight takes 8 mins 20 secs to reach Earth—you always see the Sun in the past.</p>
+            </div>
+            <div class="card-footer">
+              <span>OPEN RECORD 08</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="solar_details.html#1989-storm" class="clickable-card card-facts">
+          <div class="card-media">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaxU1Z6Tz0Ov2nJX7xNRLnM_pPpT6HJ2f0FP9547f8blizOW_Cd76PIJ4a42A" alt="1989 Geomagnetic Storm">
+            <span class="media-tag">RECORD 09</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>1989 QUEBEC BLACKOUT</h3>
+              <p>A giant solar flare knocked out power for 6 million people in Canada in 90 seconds.</p>
+            </div>
+            <div class="card-footer">
+              <span>OPEN RECORD 09</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    BEYOND — AN ISRO ODYSSEY • DOCUMENTING INDIA'S DEEP SPACE VOYAGES
+  </footer>
+
+</body>
+</html>

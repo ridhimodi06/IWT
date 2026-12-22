@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEYOND — An ISRO Odyssey</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    .page {
+      background-color: rgb(5, 6, 10);
+      color: rgb(255, 255, 255);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    /* KEYFRAME ANIMATIONS */
+    @keyframes imagePop {
+      0% { opacity: 0; transform: scale(1.1); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    @keyframes textRise {
+      0% { opacity: 0; transform: translateY(24px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatSide {
+      0%, 100% { transform: rotate(180deg) translateY(0); }
+      50% { transform: rotate(180deg) translateY(-6px); }
+    }
+    @keyframes railFade {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+
+    /* TOP NAVIGATION BAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      padding: 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(5, 6, 10, 0.78);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      z-index: 20;
+      animation: textRise 0.8s ease-out both;
+    }
+    .nav-brand { display: flex; align-items: baseline; gap: 12px; text-decoration: none; }
+    .nav-logo { font-size: 20px; font-weight: bold; letter-spacing: 6px; color: rgb(255, 255, 255); }
+    .nav-sub { font-size: 10px; letter-spacing: 3px; color: rgb(235, 130, 65); }
+    .nav-links { display: flex; gap: 28px; }
+    .nav-links a {
+      position: relative;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: rgb(175, 185, 200);
+      text-decoration: none;
+      padding-bottom: 6px;
+      transition: color 0.3s ease;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: rgb(235, 130, 65);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease-out;
+    }
+    .nav-links a:hover, .nav-links a.active { color: rgb(255, 255, 255); }
+    .nav-links a:hover::after, .nav-links a.active::after { transform: scaleX(1); }
+
+    /* HERO SECTION */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 85px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      animation: imagePop 1.6s ease-out both;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(5, 6, 10, 0.15) 0%, rgba(5, 6, 10, 0.72) 85%),
+        linear-gradient(to bottom, rgba(5, 6, 10, 0.82) 0%, rgba(5, 6, 10, 0.25) 45%, rgba(5, 6, 10, 0.85) 85%, rgb(5, 6, 10) 100%);
+      z-index: 2;
+    }
+    .hero-text {
+      position: relative;
+      z-index: 3;
+      margin-top: 15vh;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .isro-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 10px;
+      letter-spacing: 5px;
+      color: rgb(235, 145, 85);
+      margin-bottom: 14px;
+      animation: textRise 0.9s ease-out 0.3s both;
+    }
+    .hero-text h1 {
+      font-size: 92px;
+      letter-spacing: 24px;
+      padding-left: 24px;
+      font-weight: 700;
+      background: linear-gradient(180deg, rgb(255, 255, 255) 35%, rgb(235, 195, 170) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.75));
+      animation: textRise 1s ease-out 0.55s both;
+    }
+    .tagline {
+      margin-top: 10px;
+      font-size: 14px;
+      letter-spacing: 7px;
+      padding-left: 7px;
+      color: rgb(215, 220, 230);
+      animation: textRise 1s ease-out 0.9s both;
+    }
+    .tagline span { color: rgb(235, 130, 65); }
+
+    /* LEGACY PANEL */
+    .legacy-panel {
+      position: relative;
+      z-index: 3;
+      width: 82%;
+      max-width: 920px;
+      margin-bottom: 14px;
+      animation: textRise 1s ease-out 1.3s both;
+    }
+    .legacy-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+      margin-bottom: 18px;
+      gap: 20px;
+    }
+    .legacy-tag {
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      color: rgb(235, 130, 65);
+      white-space: nowrap;
+    }
+    .legacy-summary {
+      font-size: 12px;
+      letter-spacing: 1.5px;
+      color: rgb(185, 195, 210);
+      text-align: right;
+    }
+    .stats-bar { width: 100%; display: flex; justify-content: space-between; padding: 0 20px; }
+    .stat-box { text-align: center; }
+    .stat-number {
+      display: block;
+      font-size: 32px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      color: rgb(255, 255, 255);
+      margin-bottom: 5px;
+    }
+    .stat-label { display: block; font-size: 10px; letter-spacing: 3px; color: rgb(160, 170, 185); }
+
+    /* SIDE RAILS */
+    .scroll-hint, .fun-facts-rail {
+      position: absolute;
+      bottom: 42px;
+      z-index: 4;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: rgb(180, 190, 205);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: railFade 1s ease-out 1.6s both, floatSide 2.2s ease-in-out 2.6s infinite;
+      transition: color 0.3s ease;
+    }
+    .scroll-hint { left: 34px; }
+    .fun-facts-rail { right: 34px; color: rgb(235, 165, 105); }
+    .scroll-hint::before, .fun-facts-rail::before {
+      content: "";
+      display: block;
+      width: 1px;
+      height: 44px;
+      background-color: rgba(235, 130, 65, 0.8);
+    }
+    .scroll-hint:hover, .fun-facts-rail:hover { color: rgb(255, 255, 255); }
+
+    /* MISSION CIRCLES */
+    .circles-section {
+      width: 100%;
+      min-height: 100vh;
+      padding: 95px 30px 70px 30px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+    .section-eyebrow {
+      font-size: 10px;
+      letter-spacing: 5px;
+      color: rgb(235, 130, 65);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .section-heading {
+      font-size: 13px;
+      letter-spacing: 6px;
+      color: rgb(210, 218, 230);
+      margin-bottom: 55px;
+      text-align: center;
+    }
+    .circles-row {
+      width: 100%;
+      max-width: 1380px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 34px;
+    }
+    .planet-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      color: rgb(255, 255, 255);
+      transition: transform 0.35s ease-out;
+    }
+    .planet-item:hover { transform: translateY(-10px); }
+    .planet-circle {
+      position: relative;
+      width: 225px;
+      height: 225px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background-color: rgb(14, 17, 26);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.75);
+      transition: border-color 0.35s ease-out, box-shadow 0.35s ease-out;
+    }
+    .planet-item:hover .planet-circle {
+      border-color: rgb(235, 130, 65);
+      box-shadow: 0 0 45px rgba(235, 130, 65, 0.32), 0 20px 40px rgba(0, 0, 0, 0.85);
+    }
+    .planet-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease-out;
+    }
+    .planet-item:hover .planet-circle img { transform: scale(1.09); }
+    .planet-shade {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, rgba(5, 6, 10, 0.05) 30%, rgba(5, 6, 10, 0.75) 100%);
+      pointer-events: none;
+    }
+    .planet-meta { margin-top: 22px; text-align: center; }
+    .planet-meta h2 {
+      font-size: 20px;
+      letter-spacing: 5px;
+      padding-left: 5px;
+      font-weight: 700;
+      color: rgb(235, 240, 248);
+      transition: color 0.3s ease;
+    }
+    .planet-item:hover .planet-meta h2 { color: rgb(255, 255, 255); }
+
+    /* FOOTER */
+    .page-footer {
+      position: relative;
+      z-index: 2;
+      padding: 56px 40px 40px 40px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(5, 6, 10, 0.95);
+    }
+    .footer-inner { max-width: 1180px; margin: 0 auto; }
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-bottom: 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .footer-brand {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      color: rgb(255, 255, 255);
+      text-decoration: none;
+    }
+    .footer-brand span { color: rgb(235, 130, 65); }
+    .footer-top-links { display: flex; gap: 24px; }
+    .footer-top-links a {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      color: rgb(235, 130, 65);
+      text-decoration: none;
+      transition: opacity 0.25s ease;
+    }
+    .footer-top-links a:hover { opacity: 0.75; }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 36px 0;
+    }
+    .footer-col h4 {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: rgb(235, 130, 65);
+      margin-bottom: 14px;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a {
+      font-size: 12px;
+      letter-spacing: 1px;
+      color: rgb(160, 170, 185);
+      text-decoration: none;
+      transition: color 0.25s ease, transform 0.25s ease;
+      display: inline-block;
+    }
+    .footer-col a:hover { color: rgb(255, 255, 255); transform: translateX(4px); }
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 10.5px;
+      letter-spacing: 2.5px;
+      color: rgb(135, 145, 162);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="page">
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="navbar">
+    <a href="03.html" class="nav-brand">
+      <span class="nav-logo">BEYOND</span>
+      <span class="nav-sub">/ ISRO</span>
+    </a>
+    <div class="nav-links">
+      <a href="03.html" class="active">HOME</a>
+      <a href="solar.html">SOLAR</a>
+      <a href="04_moon.html">MOON</a>
+      <a href="orbit.html">ORBIT</a>
+      <a href="mars.html">MARS</a>
+      <a href="earth.html">EARTH</a>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="hero">
+    <img src="https://i.pinimg.com/1200x/6c/62/84/6c6284d77fa08730dd78175110b4ca56.jpg" alt="Mars Horizon" class="hero-bg">
+    <div class="hero-overlay"></div>
+
+    <div class="hero-text">
+      <span class="isro-eyebrow">INDIAN SPACE RESEARCH ORGANISATION</span>
+      <h1>BEYOND</h1>
+      <p class="tagline">EVERY FALL. EVERY RISE. <span>— AN ISRO ODYSSEY</span></p>
+    </div>
+
+    <div class="legacy-panel">
+      <div class="legacy-header">
+        <span class="legacy-tag">ISRO FLIGHT RECORD</span>
+        <span class="legacy-summary">FROM SOUNDING ROCKETS TO INTERPLANETARY DISCOVERY</span>
+      </div>
+      <div class="stats-bar">
+        <div class="stat-box">
+          <span class="stat-number">107</span>
+          <span class="stat-label">ORBITAL LAUNCHES</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">74</span>
+          <span class="stat-label">MISSIONS ACCOMPLISHED</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-number">12</span>
+          <span class="stat-label">SETBACKS OVERCOME</span>
+        </div>
+      </div>
+    </div>
+
+    <a href="#missions" class="scroll-hint">SCROLL TO EXPLORE</a>
+    <a href="fun_facts.html" class="fun-facts-rail">SPACE FUN FACTS</a>
+  </header>
+
+  <!-- MISSION CIRCLES -->
+  <section id="missions" class="circles-section">
+    <span class="section-eyebrow">ISRO EXPLORATION ARCHIVE</span>
+    <p class="section-heading">SELECT A MISSION FRONTIER</p>
+
+    <div class="circles-row">
+      <a href="solar.html" class="planet-item">
+        <div class="planet-circle">
+          <img src="https://i.pinimg.com/736x/ce/e5/b4/cee5b4405607b873cadc84feca390bbc.jpg" alt="Solar Mission">
+          <div class="planet-shade"></div>
+        </div>
+        <div class="planet-meta"><h2>SOLAR</h2></div>
+      </a>
+
+      <a href="04_moon.html" class="planet-item">
+        <div class="planet-circle">
+          <img src="https://i.pinimg.com/736x/fc/47/e1/fc47e16b7ed3a84de47be816966f58ca.jpg" alt="Moon Mission">
+          <div class="planet-shade"></div>
+        </div>
+        <div class="planet-meta"><h2>MOON</h2></div>
+      </a>
+
+      <a href="orbit.html" class="planet-item">
+        <div class="planet-circle">
+          <img src="https://i.pinimg.com/736x/99/a8/9a/99a89a7e75607f509885c808f7e2cd1d.jpg" alt="Orbit Mission">
+          <div class="planet-shade"></div>
+        </div>
+        <div class="planet-meta"><h2>ORBIT</h2></div>
+      </a>
+
+      <a href="mars.html" class="planet-item">
+        <div class="planet-circle">
+          <img src="https://i.pinimg.com/736x/c4/5f/4a/c45f4a9a7186192a341327676e255c1b.jpg" alt="Mars Mission">
+          <div class="planet-shade"></div>
+        </div>
+        <div class="planet-meta"><h2>MARS</h2></div>
+      </a>
+
+      <a href="earth.html" class="planet-item">
+        <div class="planet-circle">
+          <img src="https://i.pinimg.com/736x/e5/36/6c/e5366c8f82387370839ab4364d366ca7.jpg" alt="Earth Mission">
+          <div class="planet-shade"></div>
+        </div>
+        <div class="planet-meta"><h2>EARTH</h2></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <a href="03.html" class="footer-brand">BEYOND <span>/ ISRO</span></a>
+        <div class="footer-top-links">
+          <a href="03.html">HOME (03.HTML)</a>
+          <a href="fun_facts.html">SPACE FUN FACTS</a>
+          <a href="#top">BACK TO TOP &uarr;</a>
+        </div>
+      </div>
+
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>01 • SOLAR</h4>
+          <ul>
+            <li><a href="solar.html">Solar Overview</a></li>
+            <li><a href="solar_missions.html">Solar Chronicles</a></li>
+            <li><a href="solar_details.html">Solar Deep Dive</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>02 • MOON</h4>
+          <ul>
+            <li><a href="04_moon.html">Lunar Overview</a></li>
+            <li><a href="moon_missions.html">Lunar Chronicles</a></li>
+            <li><a href="moon_details.html">Lunar Deep Dive</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>03 • ORBIT</h4>
+          <ul>
+            <li><a href="orbit.html">Orbital Overview</a></li>
+            <li><a href="orbit_missions.html">Orbital Chronicles</a></li>
+            <li><a href="orbit_details.html">Orbital Deep Dive</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>04 • MARS</h4>
+          <ul>
+            <li><a href="mars.html">Mars Overview</a></li>
+            <li><a href="mars_missions.html">Mars Chronicles</a></li>
+            <li><a href="mars_details.html">Mars Deep Dive</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>05 • EARTH</h4>
+          <ul>
+            <li><a href="earth.html">Earth Overview</a></li>
+            <li><a href="earth_missions.html">Earth Chronicles</a></li>
+            <li><a href="earth_details.html">Earth Deep Dive</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 BEYOND — AN ISRO ODYSSEY • ALL RIGHTS RESERVED</span>
+        <span>17 ARCHIVE PAGES • 55 MISSION RECORDS</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

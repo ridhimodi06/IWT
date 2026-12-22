@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ORBITAL DEEP DIVE — BEYOND | An ISRO Odyssey</title>
+
+  <style>
+    :root {
+      --bg-obsidian: rgb(5, 6, 10);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --solar-gold: rgb(245, 175, 75);
+      --emerald: rgb(72, 199, 142);
+      --coral: rgb(235, 105, 85);
+      --text-main: rgb(248, 250, 252);
+      --text-muted: rgb(172, 182, 200);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes targetPulse {
+      0%   { box-shadow: 0 0 0 2px var(--solar-gold), 0 24px 60px rgba(245, 175, 75, 0.28); }
+      100% { box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55); }
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: -180px;
+      right: -120px;
+      width: 680px;
+      height: 680px;
+      background: radial-gradient(circle, rgba(245, 165, 75, 0.12) 0%, rgba(235, 105, 85, 0.04) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      bottom: -200px;
+      left: -140px;
+      width: 680px;
+      height: 680px;
+      background: radial-gradient(circle, rgba(72, 199, 142, 0.07) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      padding: 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(5, 6, 10, 0.84);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 30;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: var(--text-main);
+    }
+
+    .nav-sub {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--solar-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding-bottom: 6px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--solar-gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease-out;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .details-header {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 125px 36px 50px 36px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .back-link {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--solar-gold);
+      text-decoration: none;
+      margin-bottom: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .back-link:hover { transform: translateX(-5px); }
+
+    .details-header h1 {
+      font-size: 46px;
+      letter-spacing: 7px;
+      margin-bottom: 12px;
+    }
+
+    .details-header p {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 660px;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .quick-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quick-index a {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      transition: all 0.25s ease;
+    }
+
+    .quick-index a:hover { transform: translateY(-2px); }
+
+    .quick-index a.idx-success:hover { color: var(--emerald); border-color: var(--emerald); background: rgba(72, 199, 142, 0.12); }
+    .quick-index a.idx-setback:hover { color: var(--coral); border-color: var(--coral); background: rgba(235, 105, 85, 0.12); }
+    .quick-index a.idx-facts:hover   { color: var(--solar-gold); border-color: var(--solar-gold); background: rgba(245, 175, 75, 0.12); }
+
+    .articles-stream {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 36px 36px 120px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .story-panel {
+      scroll-margin-top: 95px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      background: linear-gradient(155deg, rgba(18, 22, 34, 0.85) 0%, rgba(10, 12, 19, 0.94) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .story-panel:target {
+      animation: targetPulse 2s ease-out;
+    }
+
+    .story-panel:hover { transform: translateY(-4px); }
+
+    .story-panel.theme-success:hover,
+    .story-panel.theme-success:target { border-color: rgba(72, 199, 142, 0.55); }
+    .story-panel.theme-setback:hover,
+    .story-panel.theme-setback:target { border-color: rgba(235, 105, 85, 0.55); }
+    .story-panel.theme-facts:hover,
+    .story-panel.theme-facts:target   { border-color: rgba(245, 175, 75, 0.55); }
+
+    .story-panel.reverse { grid-template-columns: 1.15fr 1fr; }
+    .story-panel.reverse .story-visual { order: 2; }
+
+    .story-visual {
+      position: relative;
+      min-height: 340px;
+      overflow: hidden;
+      background: radial-gradient(circle at center, rgb(18, 24, 38) 0%, rgb(6, 8, 14) 100%);
+    }
+
+    .story-visual::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(5, 6, 10, 0.35) 0%, transparent 32%, rgba(5, 6, 10, 0.3) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .story-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .story-visual img.focus-top    { object-position: center 22%; }
+    .story-visual img.focus-bottom { object-position: center 78%; }
+    .story-visual img.fit-full     {
+      object-fit: contain;
+      padding: 18px;
+    }
+
+    .story-panel:hover .story-visual img { transform: scale(1.04); }
+
+    .visual-number {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(5, 6, 10, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      z-index: 2;
+    }
+
+    .story-content {
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .story-badge {
+      align-self: flex-start;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      color: var(--bg-obsidian);
+    }
+
+    .theme-success .story-badge { background: var(--emerald); }
+    .theme-setback .story-badge { background: var(--coral); }
+    .theme-facts   .story-badge { background: var(--solar-gold); }
+
+    .story-content h2 {
+      font-size: 26px;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+    }
+
+    .story-content p {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: rgb(202, 211, 226);
+      margin-bottom: 22px;
+    }
+
+    .story-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hl-pill {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--text-main);
+    }
+
+    .theme-success .hl-pill span { color: var(--emerald); font-weight: 700; }
+    .theme-setback .hl-pill span { color: var(--coral); font-weight: 700; }
+    .theme-facts   .hl-pill span { color: var(--solar-gold); font-weight: 700; }
+
+    .story-nav {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .story-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+    }
+
+    .story-nav a:hover { color: var(--text-main); }
+
+    .theme-success .story-nav a.next-rec:hover { color: var(--emerald); }
+    .theme-setback .story-nav a.next-rec:hover { color: var(--coral); }
+    .theme-facts   .story-nav a.next-rec:hover { color: var(--solar-gold); }
+
+    .page-footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 10.5px;
+      letter-spacing: 3.5px;
+      color: rgb(135, 145, 162);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .top-btn {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--solar-gold);
+      text-decoration: none;
+      padding: 10px 20px;
+      border: 1px solid rgba(245, 175, 75, 0.35);
+      border-radius: 999px;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .top-btn:hover {
+      background-color: rgba(245, 175, 75, 0.12);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 900px) {
+      .story-panel,
+      .story-panel.reverse { grid-template-columns: 1fr; }
+      .story-panel.reverse .story-visual { order: 0; }
+      .story-visual { min-height: 220px; }
+      .story-content { padding: 28px 24px; }
+      .details-header h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="navbar">
+    <a href="03.html" class="nav-brand">
+      <span class="nav-logo">BEYOND</span>
+      <span class="nav-sub">/ ISRO</span>
+    </a>
+    <div class="nav-links">
+      <a href="03.html">HOME</a>
+      <a href="solar.html">SOLAR</a>
+      <a href="04_moon.html">MOON</a>
+      <a href="orbit.html" class="active">ORBIT</a>
+      <a href="mars.html">MARS</a>
+      <a href="earth.html">EARTH</a>
+    </div>
+  </nav>
+
+  <!-- HEADER & 9-CARD QUICK JUMP BAR -->
+  <header class="details-header">
+    <a href="orbit_missions.html" class="back-link">&larr; BACK TO ORBITAL CHRONICLES</a>
+    <h1>ORBITAL MISSION RECORDS</h1>
+    <p>Complete visual breakdown of ISRO’s autonomous space docking, launch vehicle breakthroughs, and life in Low Earth Orbit.</p>
+
+    <div class="quick-index">
+      <a href="#spadex-docking" class="idx-success">01. SPADEX DOCKING</a>
+      <a href="#pslv-104" class="idx-success">02. 104 SATELLITES</a>
+      <a href="#gaganyaan-abort" class="idx-success">03. CREW ESCAPE</a>
+      <a href="#slv3-1979" class="idx-setback">04. 1979 SLV-3</a>
+      <a href="#pslv-d1" class="idx-setback">05. PSLV-D1 BUG</a>
+      <a href="#cryo-engine" class="idx-setback">06. CRYO ENGINE</a>
+      <a href="#sixteen-sunrises" class="idx-facts">07. 16 SUNRISES</a>
+      <a href="#free-fall" class="idx-facts">08. FREE-FALL</a>
+      <a href="#bas-station" class="idx-facts">09. SPACE STATION</a>
+    </div>
+  </header>
+
+  <main class="articles-stream">
+
+    <!-- CARD 01 -->
+    <article id="spadex-docking" class="story-panel theme-success">
+      <div class="story-visual">
+        <img src="https://www.isro.gov.in/media_isro/image/index/SPADEX/spadex_mission_1.png" alt="SpaDeX Space Docking Experiment" class="fit-full">
+        <span class="visual-number">RECORD 01 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">ORBITAL TECH • SPADEX</span>
+        <h2>SPADEX AUTONOMOUS DOCKING</h2>
+        <p>
+          With the Space Docking Experiment (SpaDeX), ISRO guided two 220 kg spacecraft—SDX01 (Chaser) and SDX02 (Target)—to rendezvous and lock together autonomously in Low Earth Orbit while hurtling at 28,000 km/h. Mastering millimeter-level docking and electrical power transfer makes India only the fourth nation in history to achieve orbital docking.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>CLUB:</span> 4th Nation After US, Russia, China</div>
+          <div class="hl-pill"><span>PRECISION:</span> Millimeter Laser Guidance</div>
+        </div>
+        <div class="story-nav">
+          <a href="orbit_missions.html#success">&larr; SPADEX &amp; GAGANYAAN</a>
+          <a href="#pslv-104" class="next-rec">NEXT: 02. 104 SATELLITES &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 02 -->
+    <article id="pslv-104" class="story-panel reverse theme-success">
+      <div class="story-visual">
+        <img src="https://images.yourstory.com/cs/wordpress/2016/09/sb20382.jpg?fm=png&auto=format" alt="PSLV-C37 104 Satellites" class="focus-top">
+        <span class="visual-number">RECORD 02 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">LAUNCH RECORD • FEBRUARY 2017</span>
+        <h2>104 SATELLITES IN ONE FLIGHT</h2>
+        <p>
+          On February 15, 2017, ISRO’s workhorse PSLV-C37 launched Cartosat-2D alongside 103 co-passenger nanosatellites from seven countries—deploying all 104 spacecraft into sun-synchronous orbit in rapid sequence without a single collision. The feat shattered the previous single-rocket record and cemented PSLV’s global reputation.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>ROCKET:</span> PSLV-C37</div>
+          <div class="hl-pill"><span>DEPLOYMENT:</span> 104 Satellites in 18 Mins</div>
+        </div>
+        <div class="story-nav">
+          <a href="orbit_missions.html#success">&larr; SPADEX &amp; GAGANYAAN</a>
+          <a href="#gaganyaan-abort" class="next-rec">NEXT: 03. CREW ESCAPE &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 03 -->
+    <article id="gaganyaan-abort" class="story-panel theme-success">
+      <div class="story-visual">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1QuL89qXLycg7TTXEQGT26YVHCQXBI5qyoZYCCcjgUw&s=10" alt="Gaganyaan TV-D1 Crew Escape" class="focus-bottom">
+        <span class="visual-number">RECORD 03 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">HUMAN SPACEFLIGHT • GAGANYAAN</span>
+        <h2>GAGANYAAN CREW ESCAPE TEST</h2>
+        <p>
+          Before sending Indian Vyomanauts into orbit, ISRO tested its high-thrust Crew Escape System during the TV-D1 flight abort mission. At Mach 1.2 and 17 km altitude, solid motors yanked the crew module cleanly away from the test booster, deploying ten parachutes for a gentle splashdown in the Bay of Bengal.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>ABORT SPEED:</span> Mach 1.2</div>
+          <div class="hl-pill"><span>RECOVERY:</span> Bay of Bengal Splashdown</div>
+        </div>
+        <div class="story-nav">
+          <a href="orbit_missions.html#success">&larr; SPADEX &amp; GAGANYAAN</a>
+          <a href="#slv3-1979" class="next-rec">NEXT: 04. 1979 SLV-3 &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 04 -->
+    <article id="slv3-1979" class="story-panel reverse theme-setback">
+      <div class="story-visual">
+        <img src="https://substackcdn.com/image/fetch/$s_!i6gs!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fbucketeer-e05bbc84-baa3-437e-9518-adb32be77984.s3.amazonaws.com%2Fpublic%2Fimages%2F3fad2194-9cab-4a79-a990-cfbec3a99677_3661x2481.jpeg" alt="SLV-3 Launch Vehicle" class="focus-top">
+        <span class="visual-number">RECORD 04 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">SETBACK • AUGUST 1979</span>
+        <h2>1979 SLV-3 SPLASHDOWN</h2>
+        <p>
+          India’s first experimental satellite launch vehicle, SLV-3 E1—led by project director Dr. A.P.J. Abdul Kalam—veered off trajectory 317 seconds after liftoff when a leaking second-stage control valve drained fuel early, plunging the rocket into the Bay of Bengal. Just 11 months later, SLV-3 E2 succeeded, placing Rohini into orbit.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>CAUSE:</span> Second-Stage Valve Leak</div>
+          <div class="hl-pill"><span>COMEBACK:</span> Rohini Orbited July 1980</div>
+        </div>
+        <div class="story-nav">
+          <a href="orbit_missions.html#setback">&larr; ROCKET TRIALS SECTION</a>
+          <a href="#pslv-d1" class="next-rec">NEXT: 05. PSLV-D1 BUG &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 05 -->
+    <article id="pslv-d1" class="story-panel theme-setback">
+      <div class="story-visual">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR1iRzVAJaQVOOEl47C62Xl-rxdeqKXlPmX7pWhn1gd5Xf5OUVArvbIpiE&s=10" alt="PSLV-D1 Developmental Flight" class="focus-top">
+        <span class="visual-number">RECORD 05 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">SETBACK • SEPTEMBER 1993</span>
+        <h2>1993 PSLV-D1 SOFTWARE GLITCH</h2>
+        <p>
+          During the very first developmental flight of the Polar Satellite Launch Vehicle (PSLV-D1), stages one and two performed flawlessly—until a tiny integer-overflow error in the onboard pitch-control software prevented the rocket from reaching orbital velocity during stage separation. Fixing that single routine turned PSLV into one of the world’s most reliable launchers.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>ROOT CAUSE:</span> Pitch Guidance Overflow</div>
+          <div class="hl-pill"><span>LEGACY:</span> 50+ Consecutive Successes</div>
+        </div>
+        <div class="story-nav">
+          <a href="orbit_missions.html#setback">&larr; ROCKET TRIALS SECTION</a>
+          <a href="#cryo-engine" class="next-rec">NEXT: 06. CRYO ENGINE &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 06 -->
+    <article id="cryo-engine" class="story-panel reverse theme-setback">
+      <div class="story-visual">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSVUZeURR9U6-r4usFWxyKSU7vhndOFeerobBfNti_m_vXpxWekshEgKiY&s=10" alt="Indigenous Cryogenic Engine">
+        <span class="visual-number">RECORD 06 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">REDESIGN • HEAVY-LIFT MASTERY</span>
+        <h2>INDIGENOUS CRYOGENIC ENGINE</h2>
+        <p>
+          Blocked from importing cryogenic rocket technology in the 1990s, ISRO spent two decades building its own upper-stage engine burning liquid hydrogen at -253°C and liquid oxygen at -183°C. After early GSLV flight failures in 2010, engineers redesigned the turbo-pump bearings—unlocking India’s heavy-lift GSLV Mk-II and LVM3 rockets.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>PROPELLANT:</span> LH2 at -253°C</div>
+          <div class="hl-pill"><span>RESULT:</span> Full Heavy-Lift Independence</div>
+        </div>
+        <div class="story-nav">
+          <a href="orbit_missions.html#setback">&larr; ROCKET TRIALS SECTION</a>
+          <a href="#sixteen-sunrises" class="next-rec">NEXT: 07. 16 SUNRISES &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 07 -->
+    <article id="sixteen-sunrises" class="story-panel theme-facts">
+      <div class="story-visual">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT9FkReiasVllBXM73jJYBoLa2e_eBNdq0E63sYmKpiqcC8kpsWdPgV25Y7&s=10" alt="16 Orbital Sunrises">
+        <span class="visual-number">RECORD 07 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">ORBITAL CURIOSITY • DAY-NIGHT CYCLE</span>
+        <h2>16 SUNRISES EVERY 24 HOURS</h2>
+        <p>
+          To stay in Low Earth Orbit at 400 km altitude, a spacecraft must travel at roughly 7.8 kilometers per second (28,000 km/h)—completing a full lap around the planet every 90 minutes. As a result, astronauts aboard an orbital crew module experience 16 sunrises and 16 sunsets every single Earth day.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>ORBIT PERIOD:</span> 90 Minutes</div>
+          <div class="hl-pill"><span>SUNRISES / DAY:</span> 16 Cycles</div>
+        </div>
+        <div class="story-nav">
+          <a href="orbit_missions.html#facts">&larr; ORBITAL FACTS SECTION</a>
+          <a href="#free-fall" class="next-rec">NEXT: 08. FREE-FALL &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 08 -->
+    <article id="free-fall" class="story-panel reverse theme-facts">
+      <div class="story-visual">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRm0JPeVq6HrzxBlk0QGm9VW34lyzcTiAG8g22kK_MJr1-mLsGE--mJBP5R&s=10" alt="Perpetual Free Fall in Orbit">
+        <span class="visual-number">RECORD 08 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">ORBITAL CURIOSITY • GRAVITY MYTH</span>
+        <h2>PERPETUAL FREE-FALL PHYSICS</h2>
+        <p>
+          Astronauts don’t float because there is zero gravity in space—at 400 km up, Earth’s gravity is still nearly 90% as strong as it is on the ground. Instead, the spacecraft moves forward so fast that as gravity pulls it downward, the Earth’s surface curves away underneath it at the exact same rate, creating continuous free-fall.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>GRAVITY AT 400 KM:</span> ~89% of Surface</div>
+          <div class="hl-pill"><span>STATE:</span> Continuous Orbital Free-Fall</div>
+        </div>
+        <div class="story-nav">
+          <a href="orbit_missions.html#facts">&larr; ORBITAL FACTS SECTION</a>
+          <a href="#bas-station" class="next-rec">NEXT: 09. SPACE STATION &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 09 -->
+    <article id="bas-station" class="story-panel theme-facts">
+      <div class="story-visual">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS6fJdFZFqveb_npmulfB6FIt_YE0FyNbZon3Q-f-tjQLuahF0bjevcrxJ2&s=10" alt="Bharatiya Antariksh Station">
+        <span class="visual-number">RECORD 09 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">ORBITAL CURIOSITY • FUTURE FRONTIER</span>
+        <h2>BHARATIYA ANTARIKSH STATION</h2>
+        <p>
+          Combining Gaganyaan’s life-support systems with SpaDeX’s autonomous docking technology, ISRO is developing the 52-ton Bharatiya Antariksh Station (BAS)—a modular orbital laboratory designed to host Indian astronauts for microgravity research, Earth observation, and deep-space staging.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>MASS:</span> ~52 Metric Tons (Modular)</div>
+          <div class="hl-pill"><span>ORBIT:</span> ~400 km Low Earth Orbit</div>
+        </div>
+        <div class="story-nav">
+          <a href="orbit_missions.html#facts">&larr; ORBITAL FACTS SECTION</a>
+          <a href="orbit.html" class="next-rec">FINISH CHAPTER: ORBIT HOME &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="page-footer">
+    <div class="footer-links">
+      <a href="#top" class="top-btn">&uarr; BACK TO TOP</a>
+      <a href="orbit_missions.html" class="top-btn">ORBITAL CHRONICLES</a>
+      <a href="orbit.html" class="top-btn">ORBIT OVERVIEW</a>
+    </div>
+    BEYOND — AN ISRO ODYSSEY • DOCUMENTING INDIA'S DEEP SPACE VOYAGES
+  </footer>
+
+</body>
+</html>

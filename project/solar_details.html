@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOLAR DEEP DIVE — BEYOND | An ISRO Odyssey</title>
+
+  <style>
+    :root {
+      --bg-obsidian: rgb(5, 6, 10);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --solar-gold: rgb(245, 175, 75);
+      --emerald: rgb(72, 199, 142);
+      --coral: rgb(235, 105, 85);
+      --text-main: rgb(248, 250, 252);
+      --text-muted: rgb(172, 182, 200);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes targetPulse {
+      0%   { box-shadow: 0 0 0 2px var(--solar-gold), 0 24px 60px rgba(245, 175, 75, 0.28); }
+      100% { box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55); }
+    }
+
+    /* Ambient Atmospheric Glows */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -180px;
+      right: -120px;
+      width: 680px;
+      height: 680px;
+      background: radial-gradient(circle, rgba(245, 165, 75, 0.12) 0%, rgba(235, 105, 85, 0.04) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      bottom: -200px;
+      left: -140px;
+      width: 680px;
+      height: 680px;
+      background: radial-gradient(circle, rgba(72, 199, 142, 0.07) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* TOP NAVIGATION BAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      padding: 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(5, 6, 10, 0.84);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 30;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: var(--text-main);
+    }
+
+    .nav-sub {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--solar-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding-bottom: 6px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--solar-gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease-out;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    /* PAGE HEADER & QUICK INDEX */
+    .details-header {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 125px 36px 50px 36px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .back-link {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--solar-gold);
+      text-decoration: none;
+      margin-bottom: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .back-link:hover {
+      transform: translateX(-5px);
+    }
+
+    .details-header h1 {
+      font-size: 46px;
+      letter-spacing: 7px;
+      margin-bottom: 12px;
+    }
+
+    .details-header p {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 660px;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    /* QUICK 9-TOPIC INDEX BAR */
+    .quick-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quick-index a {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      transition: all 0.25s ease;
+    }
+
+    .quick-index a:hover {
+      transform: translateY(-2px);
+    }
+
+    .quick-index a.idx-success:hover { color: var(--emerald); border-color: var(--emerald); background: rgba(72, 199, 142, 0.12); }
+    .quick-index a.idx-setback:hover { color: var(--coral); border-color: var(--coral); background: rgba(235, 105, 85, 0.12); }
+    .quick-index a.idx-facts:hover   { color: var(--solar-gold); border-color: var(--solar-gold); background: rgba(245, 175, 75, 0.12); }
+
+    /* MAIN EDITORIAL STREAM */
+    .articles-stream {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 36px 36px 120px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    /* INDIVIDUAL STORY CARD BLOCK */
+    .story-panel {
+      scroll-margin-top: 95px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      background: linear-gradient(155deg, rgba(18, 22, 34, 0.85) 0%, rgba(10, 12, 19, 0.94) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .story-panel:target {
+      animation: targetPulse 2s ease-out;
+    }
+
+    .story-panel:hover {
+      transform: translateY(-4px);
+    }
+
+    .story-panel.theme-success:hover,
+    .story-panel.theme-success:target { border-color: rgba(72, 199, 142, 0.55); }
+    .story-panel.theme-setback:hover,
+    .story-panel.theme-setback:target { border-color: rgba(235, 105, 85, 0.55); }
+    .story-panel.theme-facts:hover,
+    .story-panel.theme-facts:target   { border-color: rgba(245, 175, 75, 0.55); }
+
+    /* Alternate image on the right for even cards */
+    .story-panel.reverse {
+      grid-template-columns: 1.15fr 1fr;
+    }
+
+    .story-panel.reverse .story-visual {
+      order: 2;
+    }
+
+    .story-visual {
+      position: relative;
+      min-height: 340px;
+      overflow: hidden;
+      background: radial-gradient(circle at center, rgb(18, 24, 38) 0%, rgb(6, 8, 14) 100%);
+    }
+
+    .story-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transition: transform 0.6s ease;
+    }
+
+    /* Smart Focal Framing Helpers matching solar_missions.html */
+    .story-visual img.focus-top { object-position: center 22%; }
+    .story-visual img.fit-full  {
+      object-fit: contain;
+      padding: 16px;
+    }
+
+    .story-panel:hover .story-visual img {
+      transform: scale(1.04);
+    }
+
+    .visual-number {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(5, 6, 10, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      z-index: 2;
+    }
+
+    .story-content {
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .story-badge {
+      align-self: flex-start;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      color: var(--bg-obsidian);
+    }
+
+    .theme-success .story-badge { background: var(--emerald); }
+    .theme-setback .story-badge { background: var(--coral); }
+    .theme-facts   .story-badge { background: var(--solar-gold); }
+
+    .story-content h2 {
+      font-size: 26px;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+    }
+
+    .story-content p {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: rgb(202, 211, 226);
+      margin-bottom: 22px;
+    }
+
+    /* HIGHLIGHT CHIPS AT BOTTOM OF EACH STORY */
+    .story-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hl-pill {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--text-main);
+    }
+
+    .theme-success .hl-pill span { color: var(--emerald); font-weight: 700; }
+    .theme-setback .hl-pill span { color: var(--coral); font-weight: 700; }
+    .theme-facts   .hl-pill span { color: var(--solar-gold); font-weight: 700; }
+
+    /* RECORD STEP NAVIGATION BAR */
+    .story-nav {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .story-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: color 0.25s ease, transform 0.25s ease;
+    }
+
+    .story-nav a:hover {
+      color: var(--text-main);
+    }
+
+    .theme-success .story-nav a.next-rec:hover { color: var(--emerald); }
+    .theme-setback .story-nav a.next-rec:hover { color: var(--coral); }
+    .theme-facts   .story-nav a.next-rec:hover { color: var(--solar-gold); }
+
+    /* FOOTER & BACK TO TOP */
+    .page-footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 10.5px;
+      letter-spacing: 3.5px;
+      color: rgb(135, 145, 162);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .top-btn {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--solar-gold);
+      text-decoration: none;
+      padding: 10px 20px;
+      border: 1px solid rgba(245, 175, 75, 0.35);
+      border-radius: 999px;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .top-btn:hover {
+      background-color: rgba(245, 175, 75, 0.12);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 900px) {
+      .story-panel,
+      .story-panel.reverse {
+        grid-template-columns: 1fr;
+      }
+      .story-panel.reverse .story-visual {
+        order: 0;
+      }
+      .story-visual {
+        min-height: 220px;
+      }
+      .story-content {
+        padding: 28px 24px;
+      }
+      .details-header h1 {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="navbar">
+    <a href="03.html" class="nav-brand">
+      <span class="nav-logo">BEYOND</span>
+      <span class="nav-sub">/ ISRO</span>
+    </a>
+    <div class="nav-links">
+      <a href="03.html">HOME</a>
+      <a href="solar.html" class="active">SOLAR</a>
+      <a href="04_moon.html">MOON</a>
+      <a href="orbit.html">ORBIT</a>
+      <a href="mars.html">MARS</a>
+      <a href="earth.html">EARTH</a>
+    </div>
+  </nav>
+
+  <!-- HEADER & 9-CARD QUICK JUMP BAR -->
+  <header class="details-header">
+    <a href="solar_missions.html" class="back-link">&larr; BACK TO SOLAR CHRONICLES</a>
+    <h1>SOLAR MISSION RECORDS</h1>
+    <p>Complete visual breakdown of Aditya-L1’s deep-space orbit, ISRO’s early engineering setbacks, and the extreme physics of our Sun.</p>
+
+    <div class="quick-index">
+      <a href="#l1-orbit" class="idx-success">01. L1 ORBIT</a>
+      <a href="#payloads" class="idx-success">02. 7 PAYLOADS</a>
+      <a href="#discoveries" class="idx-success">03. 24/7 OBSERVATIONS</a>
+      <a href="#1975-loss" class="idx-setback">04. 1975 POWER LOSS</a>
+      <a href="#800km-scrapped" class="idx-setback">05. 800 KM SCRAPPED</a>
+      <a href="#l1-upgrade" class="idx-setback">06. L1 UPGRADE</a>
+      <a href="#corona-paradox" class="idx-facts">07. CORONA PARADOX</a>
+      <a href="#light-delay" class="idx-facts">08. 8M 20S DELAY</a>
+      <a href="#1989-storm" class="idx-facts">09. 1989 BLACKOUT</a>
+    </div>
+  </header>
+
+  <!-- ALL 9 CARDS EXPLAINED IN ONE VISUAL STREAM -->
+  <main class="articles-stream">
+
+    <!-- CARD 01 -->
+    <article id="l1-orbit" class="story-panel theme-success">
+      <div class="story-visual">
+        <img class="fit-full" src="https://www.eoportal.org/api/cms/documents/163813/1990779/Aditya-L1+Mission+Trajectory.jpg/8411063b-d48f-9708-c29c-5e11eaa1080e?version=1.0&t=1746640664764&imagePreview=1" alt="Aditya-L1 L1 Orbit Trajectory">
+        <span class="visual-number">RECORD 01 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">ADITYA-L1 • ORBITAL MECHANICS</span>
+        <h2>1.5M KM L1 HALO ORBIT</h2>
+        <p>
+          Instead of flying directly into the Sun, Aditya-L1 traveled 1.5 million kilometers from Earth to a gravitational sweet spot called Lagrange Point 1 (L1). Here, the gravitational pull of the Earth and the Sun balances the spacecraft’s orbital motion—allowing it to hover in a wide halo orbit while facing the Sun continuously without ever slipping behind Earth’s shadow.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>DISTANCE:</span> 1.5 Million km (1% to Sun)</div>
+          <div class="hl-pill"><span>TRAVEL TIME:</span> 126 Days</div>
+          <div class="hl-pill"><span>ECLIPSES:</span> Zero (24/7 View)</div>
+        </div>
+        <div class="story-nav">
+          <a href="solar_missions.html#success">&larr; ADITYA-L1 SECTION</a>
+          <a href="#payloads" class="next-rec">NEXT: 02. 7 PAYLOADS &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 02 -->
+    <article id="payloads" class="story-panel reverse theme-success">
+      <div class="story-visual">
+        <img class="focus-top" src="https://static.pib.gov.in/WriteReadData/userfiles/image/image002UMWP.jpg" alt="Aditya-L1 7 Scientific Payloads">
+        <span class="visual-number">RECORD 02 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">ADITYA-L1 • INSTRUMENTS</span>
+        <h2>7 SCIENTIFIC PAYLOADS</h2>
+        <p>
+          Aditya-L1 carries seven custom-built Indian instruments divided into two teams. Four remote-sensing telescopes (VELC, SUIT, SoLEXS, HEL1OS) stare directly at the Sun in ultraviolet and X-ray wavelengths, while three in-situ sensors (ASPEX, PAPA, and a Magnetometer) taste solar wind particles and magnetic shockwaves as they sweep past the spacecraft.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>TELESCOPES:</span> VELC, SUIT, SoLEXS, HEL1OS</div>
+          <div class="hl-pill"><span>PARTICLE SENSORS:</span> ASPEX, PAPA, MAG</div>
+        </div>
+        <div class="story-nav">
+          <a href="solar_missions.html#success">&larr; ADITYA-L1 SECTION</a>
+          <a href="#discoveries" class="next-rec">NEXT: 03. 24/7 OBSERVATIONS &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 03 -->
+    <article id="discoveries" class="story-panel theme-success">
+      <div class="story-visual">
+        <img class="fit-full" src="https://www.nasa.gov/wp-content/uploads/2026/02/sdo-02-04-26-1216ut-x4-131-171-v3.jpg" alt="Full Disk 24/7 Sun Observations">
+        <span class="visual-number">RECORD 03 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">ADITYA-L1 • LIVE SCIENCE</span>
+        <h2>24/7 SUN OBSERVATIONS</h2>
+        <p>
+          From its L1 vantage point, SUIT captured the first-ever full-disk images of the Sun in near-ultraviolet light (200–400 nm), revealing bright magnetic active regions across the solar surface. Meanwhile, VELC tracks coronal mass ejections right from their birth, giving scientists crucial early warnings before solar storms hit Earth’s satellites and power grids.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>MILESTONE:</span> First Full-Disk UV Images</div>
+          <div class="hl-pill"><span>BENEFIT:</span> Space Weather Early Warning</div>
+        </div>
+        <div class="story-nav">
+          <a href="solar_missions.html#success">&larr; ADITYA-L1 SECTION</a>
+          <a href="#1975-loss" class="next-rec">NEXT: 04. 1975 POWER LOSS &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 04 -->
+    <article id="1975-loss" class="story-panel reverse theme-setback">
+      <div class="story-visual">
+        <img class="fit-full" src="https://www.csre.iitb.ac.in/isro/arya.jpg" alt="Aryabhata 1975 Satellite">
+        <span class="visual-number">RECORD 04 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">SETBACK • APRIL 1975</span>
+        <h2>1975 ARYABHATA POWER LOSS</h2>
+        <p>
+          India’s very first satellite, Aryabhata, carried a dedicated solar physics experiment designed to measure high-energy neutrons and gamma rays coming from the Sun. Just four days after launch, a failure in one of the satellite’s main power regulators cut off electricity to the scientific instruments—ending India’s first solar data stream prematurely.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>SATELLITE:</span> Aryabhata (1975)</div>
+          <div class="hl-pill"><span>UPTIME:</span> 96 Hours (4 Days)</div>
+          <div class="hl-pill"><span>CAUSE:</span> Power Bus Glitch</div>
+        </div>
+        <div class="story-nav">
+          <a href="solar_missions.html#setback">&larr; SETBACKS SECTION</a>
+          <a href="#800km-scrapped" class="next-rec">NEXT: 05. 800 KM SCRAPPED &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 05 -->
+    <article id="800km-scrapped" class="story-panel theme-setback">
+      <div class="story-visual">
+        <img src="https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcQbt2Lgm5xSSjyWEEeDvBnP62DKYxbJS8Ea_laWxtTzHwSPby41hsxxmlZP2Nk" alt="Earth Shadow Eclipse">
+        <span class="visual-number">RECORD 05 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">REDESIGN • 2008 BLUEPRINT</span>
+        <h2>800 KM PLAN SCRAPPED</h2>
+        <p>
+          When ISRO first conceptualized the mission in 2008 as "Aditya-1," it was planned as a modest 400 kg satellite orbiting just 800 km above Earth. Engineers soon realized a fatal flaw: at that low altitude, the spacecraft would plunge into Earth’s dark shadow every 45 minutes—missing sudden solar flares and crippling continuous observation.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>ORIGINAL NAME:</span> Aditya-1</div>
+          <div class="hl-pill"><span>FLAW:</span> Blocked Every 45 Mins</div>
+          <div class="hl-pill"><span>DECISION:</span> Low-Earth Plan Shelved</div>
+        </div>
+        <div class="story-nav">
+          <a href="solar_missions.html#setback">&larr; SETBACKS SECTION</a>
+          <a href="#l1-upgrade" class="next-rec">NEXT: 06. L1 UPGRADE &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 06 -->
+    <article id="l1-upgrade" class="story-panel reverse theme-setback">
+      <div class="story-visual">
+        <img class="focus-top" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQEUKSHQujLeUtzxBm3dxs8_XBCdaA5iIoLNQUjy1t--mTo25vYIMxoGBhGdW4" alt="PSLV-C57 L1 Deep-Space Upgrade">
+        <span class="visual-number">RECORD 06 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">REDESIGN • DEEP SPACE LEAP</span>
+        <h2>L1 DEEP-SPACE UPGRADE</h2>
+        <p>
+          Rather than settle for interrupted data, ISRO boldly overhauled the entire blueprint. The single-instrument 400 kg concept was re-engineered into a 1,475 kg deep-space observatory carrying seven specialized payloads, upgraded propulsion, and radiation-hardened electronics capable of reaching L1—earning its new name, Aditya-L1.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>MASS GROWTH:</span> 400 kg &rarr; 1,475 kg</div>
+          <div class="hl-pill"><span>PAYLOADS:</span> 1 &rarr; 7 Instruments</div>
+        </div>
+        <div class="story-nav">
+          <a href="solar_missions.html#setback">&larr; SETBACKS SECTION</a>
+          <a href="#corona-paradox" class="next-rec">NEXT: 07. CORONA PARADOX &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 07 -->
+    <article id="corona-paradox" class="story-panel theme-facts">
+      <div class="story-visual">
+        <img class="fit-full" src="https://www.nasa.gov/wp-content/uploads/2018/08/eclipsedruckmuller.jpg?resize=1024,734" alt="Solar Corona Streamers">
+        <span class="visual-number">RECORD 07 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">SOLAR CURIOSITY • PHYSICS MYSTERY</span>
+        <h2>CORONA HEAT PARADOX</h2>
+        <p>
+          Normally, the farther you walk away from a campfire, the cooler it feels. On the Sun, the exact opposite happens: its glowing surface (photosphere) sits at about 5,500°C, yet its wispy outer atmosphere (the corona) blazes above 1,000,000°C—nearly 200 times hotter. Unraveling how magnetic waves pump that heat outward is Aditya-L1’s top mission.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>SURFACE:</span> ~5,500°C</div>
+          <div class="hl-pill"><span>OUTER CORONA:</span> 1,000,000°C+</div>
+        </div>
+        <div class="story-nav">
+          <a href="solar_missions.html#facts">&larr; FUN FACTS SECTION</a>
+          <a href="#light-delay" class="next-rec">NEXT: 08. 8M 20S DELAY &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 08 -->
+    <article id="light-delay" class="story-panel reverse theme-facts">
+      <div class="story-visual">
+        <img class="focus-top" src="https://media.istockphoto.com/id/2236541816/photo/sunrise-over-planet-earth-with-city-lights-from-space.jpg?s=612x612&w=0&k=20&c=i-epR33xT9UcJUUvL1IuZXVnghU3WY7MPuNzPICIegU=" alt="Sunlight Travel Time Over Earth">
+        <span class="visual-number">RECORD 08 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">SOLAR CURIOSITY • COSMIC TIME</span>
+        <h2>8M 20S LIGHT DELAY</h2>
+        <p>
+          Even though light is the fastest thing in the universe—zipping at 300,000 kilometers every second—the Sun is 150 million kilometers away. That means every ray of sunlight warming your skin left the Sun 8 minutes and 20 seconds ago. Whenever you look at daylight, you are literally seeing the Sun as it existed in the past.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>DISTANCE:</span> 150 Million km</div>
+          <div class="hl-pill"><span>TRAVEL TIME:</span> 500 Seconds (8m 20s)</div>
+        </div>
+        <div class="story-nav">
+          <a href="solar_missions.html#facts">&larr; FUN FACTS SECTION</a>
+          <a href="#1989-storm" class="next-rec">NEXT: 09. 1989 BLACKOUT &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 09 -->
+    <article id="1989-storm" class="story-panel theme-facts">
+      <div class="story-visual">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaxU1Z6Tz0Ov2nJX7xNRLnM_pPpT6HJ2f0FP9547f8blizOW_Cd76PIJ4a42A" alt="1989 Geomagnetic Solar Storm">
+        <span class="visual-number">RECORD 09 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">SOLAR CURIOSITY • REAL INSTANCE</span>
+        <h2>1989 QUEBEC BLACKOUT</h2>
+        <p>
+          On March 13, 1989, a massive solar explosion hurled a billion-ton cloud of magnetized plasma straight at Earth. When it slammed into Earth’s magnetic field, electrical currents surged through Hydro-Québec’s power grid in Canada—tripping circuit breakers across the entire province in 90 seconds and plunging 6 million people into darkness for 9 hours.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>DATE:</span> March 13, 1989</div>
+          <div class="hl-pill"><span>IMPACT:</span> 6 Million People Without Power</div>
+        </div>
+        <div class="story-nav">
+          <a href="solar_missions.html#facts">&larr; FUN FACTS SECTION</a>
+          <a href="solar.html" class="next-rec">FINISH CHAPTER: SOLAR HOME &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="page-footer">
+    <div class="footer-links">
+      <a href="#top" class="top-btn">&uarr; BACK TO TOP</a>
+      <a href="solar_missions.html" class="top-btn">SOLAR CHRONICLES</a>
+      <a href="solar.html" class="top-btn">SOLAR OVERVIEW</a>
+    </div>
+    BEYOND — AN ISRO ODYSSEY • DOCUMENTING INDIA'S DEEP SPACE VOYAGES
+  </footer>
+
+</body>
+</html>

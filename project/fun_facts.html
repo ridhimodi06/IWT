@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPACE FUN FACTS — BEYOND | An ISRO Odyssey</title>
+
+  <style>
+    :root {
+      --bg-obsidian: rgb(5, 6, 10);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --solar-gold: rgb(245, 175, 75);
+      --emerald: rgb(72, 199, 142);
+      --coral: rgb(235, 105, 85);
+      --text-main: rgb(248, 250, 252);
+      --text-muted: rgb(168, 178, 196);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes targetSpotlight {
+      0%   { background-color: rgba(245, 175, 75, 0.14); border-radius: 20px; }
+      100% { background-color: transparent; }
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: -160px;
+      right: -120px;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, rgba(245, 165, 75, 0.14) 0%, rgba(235, 105, 85, 0.04) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      padding: 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(5, 6, 10, 0.84);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 30;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: var(--text-main);
+    }
+
+    .nav-sub {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--solar-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding-bottom: 6px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--solar-gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease-out;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .hero-banner {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 105px auto 0 auto;
+      padding: 0 36px;
+      animation: fadeUp 0.7s ease-out both;
+    }
+
+    .hero-visual-box {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(245, 175, 75, 0.28);
+      background: linear-gradient(90deg, rgba(5, 6, 10, 0.94) 38%, rgba(5, 6, 10, 0.32) 100%),
+                  url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrIxsAytfJpd2kBspbx1JRVRFjJrWbnTTsp7d_6fanw18nSOT2A42jdrHe&s=10') right 30%/cover no-repeat;
+      padding: 46px 44px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .back-link {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--solar-gold);
+      text-decoration: none;
+      margin-bottom: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .back-link:hover { transform: translateX(-5px); }
+
+    .hero-visual-box h1 {
+      font-size: 46px;
+      letter-spacing: 7px;
+      margin-bottom: 10px;
+    }
+
+    .hero-tagline {
+      font-size: 14.5px;
+      color: rgb(215, 222, 235);
+      max-width: 560px;
+      margin-bottom: 26px;
+      line-height: 1.6;
+    }
+
+    .jump-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .jump-pills a {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.25s ease;
+    }
+
+    .jump-pills a:hover { transform: translateY(-2px); }
+
+    .pill-setback { color: var(--coral); border: 1px solid rgba(235, 105, 85, 0.45); background: rgba(235, 105, 85, 0.12); }
+    .pill-facts   { color: var(--solar-gold); border: 1px solid rgba(245, 175, 75, 0.45); background: rgba(245, 175, 75, 0.12); }
+    .pill-success { color: var(--emerald); border: 1px solid rgba(72, 199, 142, 0.45); background: rgba(72, 199, 142, 0.12); }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 36px 110px 36px;
+    }
+
+    .topic-block {
+      scroll-margin-top: 90px;
+      padding: 64px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      animation: fadeUp 0.8s ease-out both;
+    }
+
+    .topic-block:target {
+      animation: targetSpotlight 1.8s ease-out;
+    }
+
+    .topic-block:last-child { border-bottom: none; }
+
+    .topic-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      color: var(--bg-obsidian);
+    }
+
+    .badge-setback { background-color: var(--coral); }
+    .badge-facts   { background-color: var(--solar-gold); }
+    .badge-success { background-color: var(--emerald); }
+
+    .topic-block h2 {
+      font-size: 30px;
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+    }
+
+    .topic-short-sub {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .quick-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .stat-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(245, 175, 75, 0.25);
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      letter-spacing: 1px;
+    }
+
+    .stat-chip strong { color: var(--solar-gold); }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .cards-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .fact-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: inherit;
+      background: rgba(16, 20, 30, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .fact-card:hover { transform: translateY(-7px); }
+
+    .card-setback:hover { border-color: var(--coral); box-shadow: 0 16px 36px rgba(235, 105, 85, 0.18); }
+    .card-facts:hover   { border-color: var(--solar-gold); box-shadow: 0 16px 36px rgba(245, 175, 75, 0.18); }
+    .card-success:hover { border-color: var(--emerald); box-shadow: 0 16px 36px rgba(72, 199, 142, 0.18); }
+
+    .card-media {
+      position: relative;
+      height: 170px;
+      width: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at center, rgb(18, 24, 38) 0%, rgb(6, 8, 14) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+      transition: transform 0.55s ease;
+    }
+
+    .card-media img.focus-top { object-position: center 22%; }
+    .card-media img.fit-full  { object-fit: contain; padding: 6px; }
+
+    .fact-card:hover .card-media img { transform: scale(1.07); }
+
+    .media-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(5, 6, 10, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      z-index: 2;
+    }
+
+    .card-body {
+      padding: 22px 22px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-grow: 1;
+    }
+
+    .card-body h3 {
+      font-size: 15.5px;
+      letter-spacing: 1.8px;
+      margin-bottom: 10px;
+    }
+
+    .card-body p {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .card-footer {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .card-setback .card-footer { color: var(--coral); }
+    .card-facts .card-footer   { color: var(--solar-gold); }
+    .card-success .card-footer { color: var(--emerald); }
+
+    .page-footer {
+      text-align: center;
+      padding: 36px 20px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 10px;
+      letter-spacing: 3.5px;
+      color: rgb(135, 145, 162);
+    }
+
+    @media (max-width: 900px) {
+      .cards-grid,
+      .cards-grid-4 { grid-template-columns: 1fr; }
+      .hero-visual-box h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="navbar">
+    <a href="03.html" class="nav-brand">
+      <span class="nav-logo">BEYOND</span>
+      <span class="nav-sub">/ ISRO</span>
+    </a>
+    <div class="nav-links">
+      <a href="03.html">HOME</a>
+      <a href="solar.html">SOLAR</a>
+      <a href="04_moon.html">MOON</a>
+      <a href="orbit.html">ORBIT</a>
+      <a href="mars.html">MARS</a>
+      <a href="earth.html">EARTH</a>
+    </div>
+  </nav>
+
+  <!-- VISUAL HERO HEADER -->
+  <header class="hero-banner">
+    <div class="hero-visual-box">
+      <a href="03.html" class="back-link">&larr; BACK TO BEYOND HOME</a>
+      <h1>SPACE FUN FACTS</h1>
+      <p class="hero-tagline">Ten true, hilarious, and unbelievable moments where billion-dollar rocket science met astronaut pranks, zero-G physics, and pure human ingenuity.</p>
+
+      <div class="jump-pills">
+        <a href="#blunders" class="pill-setback">01. MISSION BLUNDERS</a>
+        <a href="#pranks" class="pill-facts">02. ORBITAL PRANKS</a>
+        <a href="#physics" class="pill-success">03. ZERO-G &amp; CLEVER HACKS</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="content-wrapper">
+
+    <!-- ===================================== -->
+    <!-- SECTION 01: MISSION BLUNDERS (01–03)  -->
+    <!-- ===================================== -->
+    <section id="blunders" class="topic-block">
+      <span class="topic-badge badge-setback">01 / MISSION BLUNDERS</span>
+      <h2>BILLION-DOLLAR ENGINEERING OOPS</h2>
+      <p class="topic-short-sub">When tiny human mix-ups collided with interplanetary rocket science.</p>
+
+      <div class="quick-pills-row">
+        <div class="stat-chip">📏 <strong>$125M</strong> Inch vs. Centimeter</div>
+        <div class="stat-chip">🔄 <strong>3 Sensors</strong> Hammered Upside Down</div>
+        <div class="stat-chip">🚗 <strong>Parking Lot</strong> Mars Camera Test</div>
+      </div>
+
+      <div class="cards-grid">
+        <!-- FACT 01 -->
+        <article class="fact-card card-setback">
+          <div class="card-media">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQt5q9S8h4XIvo5e7KZIVuwy0m8wN4m1qa4sM2Er0o9Jg&s=10" alt="Mars Climate Orbiter Metric Mix-Up" class="fit-full">
+            <span class="media-tag">FACT 01 / 10</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>$125M INCH-VS-CENTIMETER MIX-UP</h3>
+              <p>In 1999, NASA lost the Mars Climate Orbiter right as it reached Mars because one team programmed thruster force in imperial pound-seconds while the navigation team read the numbers in metric newton-seconds—sending the probe straight into the Martian atmosphere to burn up.</p>
+            </div>
+            <div class="card-footer">
+              <span>MARS CLIMATE ORBITER</span>
+              <span>1999</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- FACT 02 -->
+        <article class="fact-card card-setback">
+          <div class="card-media">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSyPJEHrRsVH8ZCLw4-hyKk3NO6RT7VVG5ojIlNhckSqwmeNX3caUSt_IU&s=10" alt="Proton-M Upside Down Sensor Crash" class="fit-full">
+            <span class="media-tag">FACT 02 / 10</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>THE UPSIDE-DOWN ROCKET SENSOR</h3>
+              <p>In 2013, a Russian Proton-M rocket veered violently off course seconds after liftoff and crashed. Investigators discovered a technician had hammered three angular-velocity sensors in upside down—ignoring arrows printed on the parts—making the rocket steer straight into the ground.</p>
+            </div>
+            <div class="card-footer">
+              <span>PROTON-M LAUNCH</span>
+              <span>2013</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- FACT 03 -->
+        <article class="fact-card card-setback">
+          <div class="card-media">
+            <img src="https://cdn.mos.cms.futurecdn.net/Aq3G4zLrXbHmB2S9EhjyMB-1200-80.jpg" alt="Viking Mars Camera Parking Lot Test" class="fit-full">
+            <span class="media-tag">FACT 03 / 10</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>PARKING-LOT MARS CAMERA TEST</h3>
+              <p>Days before launching the 1970s Viking landers to snap the first photos from Mars’s surface, the project lead realized engineers planned to launch the cameras without taking a single test picture. He made them load the multi-million-dollar cameras into a van and photograph the parking lot.</p>
+            </div>
+            <div class="card-footer">
+              <span>VIKING MARS LANDER</span>
+              <span>1975</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- SECTION 02: ORBITAL PRANKS (04–06)    -->
+    <!-- ===================================== -->
+    <section id="pranks" class="topic-block">
+      <span class="topic-badge badge-facts">02 / ORBITAL PRANKS</span>
+      <h2>MISCHIEF IN ZERO GRAVITY</h2>
+      <p class="topic-short-sub">Elite test pilots smuggling contraband, costumes, and surprises past Mission Control.</p>
+
+      <div class="cards-grid">
+        <!-- FACT 04 -->
+        <article class="fact-card card-facts">
+          <div class="card-media">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZ7xNCCbwnytXkUHhdv7ka8sVPaZxYSyATm7UgmGEKsg&s=10" alt="Gemini 6A Jingle Bells Harmonica Prank" class="fit-full">
+            <span class="media-tag">FACT 04 / 10</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>THE 1965 "UFO" HARMONICA PRANK</h3>
+              <p>Just after completing the first crewed rendezvous in December 1965, astronaut Wally Schirra radioed Houston in a panicked voice claiming he saw a polar-orbit UFO piloted by someone in a red suit—then pulled out a smuggled harmonica and sleigh bells to play “Jingle Bells” live from orbit.</p>
+            </div>
+            <div class="card-footer">
+              <span>GEMINI 6A RENDEZVOUS</span>
+              <span>1965</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- FACT 05 -->
+        <article class="fact-card card-facts">
+          <div class="card-media">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQageTQvB5646MFm6-e_oZdeVaGfg9_wocjbwDwFwN8-u6m2pGSAXjrboY&s=10" alt="Scott Kelly Gorilla Suit on ISS" class="fit-full">
+            <span class="media-tag">FACT 05 / 10</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>GORILLA SUIT ON THE SPACE STATION</h3>
+              <p>In 2016, astronaut Mark Kelly mailed a full-body gorilla suit to his identical twin brother Scott aboard the ISS inside a cargo resupply capsule. Scott put it on, hid inside a soft storage bag, and burst out in zero gravity to chase British astronaut Tim Peake down the station modules.</p>
+            </div>
+            <div class="card-footer">
+              <span>EXPEDITION 46 • ISS</span>
+              <span>2016</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- FACT 06 -->
+        <article class="fact-card card-facts">
+          <div class="card-media">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJW8tonvQCszpR3z1U_K4iPD3GLkcM5EozObHnOEbcBA&s=10" alt="Apollo 12 Wrist Checklist Prank" class="fit-full">
+            <span class="media-tag">FACT 06 / 10</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>APOLLO 12 MOONWALK CHECKLIST PRANK</h3>
+              <p>While Pete Conrad and Alan Bean walked on the Moon in 1969, they flipped through the wrist checklists strapped to their spacesuits—only to discover their backup crew had secretly taped miniature pinup photos onto the pages with captions asking if they’d seen any interesting hills and valleys.</p>
+            </div>
+            <div class="card-footer">
+              <span>APOLLO 12 EVA</span>
+              <span>1969</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- SECTION 03: ZERO-G & HACKS (07–10)    -->
+    <!-- ===================================== -->
+    <section id="physics" class="topic-block">
+      <span class="topic-badge badge-success">03 / ZERO-G &amp; CLEVER HACKS</span>
+      <h2>WEIRD PHYSICS &amp; LOW-TECH GENIUS</h2>
+      <p class="topic-short-sub">Bizarre microgravity surprises—and ISRO’s smartest low-tech engineering solution.</p>
+
+      <div class="cards-grid-4">
+        <!-- FACT 07 -->
+        <article class="fact-card card-success">
+          <div class="card-media">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR5OExn6Y4RDRpwPpT9mVFBpdKemYMBAx2nSwD85x-1G96fXnHsIToC-Lc&s=10" alt="ISRO APPLE Satellite on Bullock Cart 1981" class="fit-full">
+            <span class="media-tag">FACT 07 / 10</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>ISRO’S RADAR-TRANSPARENT BULLOCK CART</h3>
+              <p>When ISRO tested India’s experimental APPLE communication satellite in 1981, engineers loaded it onto a wooden bullock cart instead of a truck—because metal vehicles reflected radio waves and ruined the antenna readings, whereas wood was completely non-magnetic and invisible to the signal.</p>
+            </div>
+            <div class="card-footer">
+              <span>ISRO APPLE SATELLITE</span>
+              <span>1981</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- FACT 08 -->
+        <article class="fact-card card-success">
+          <div class="card-media">
+            <img src="https://cdn.mos.cms.futurecdn.net/F2gk9aeoNnkLf7bQ6HebQm.jpg" alt="Zero Gravity Floating Water Tear Bubble" class="fit-full">
+            <span class="media-tag">FACT 08 / 10</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>NEVER CRY IN ZERO GRAVITY</h3>
+              <p>Without gravity to pull tears down your cheeks, surface tension traps tears into a growing, stinging bubble of saltwater glued directly over your eyeball—until the blob gets too heavy, breaks free, and floats across the cabin like a clear marble.</p>
+            </div>
+            <div class="card-footer">
+              <span>MICROGRAVITY FLUIDS</span>
+              <span>ORBITAL PHYSICS</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- FACT 09 -->
+        <article class="fact-card card-success">
+          <div class="card-media">
+            <img src="https://static.toiimg.com/thumb/msid-134476911,width-1280,height-720,imgsize-1909996,resizemode-6,overlay-toi_sw,pt-32,y_pad-600,x_pad-1200/photo.jpg" alt="Gemini 3 Smuggled Corned Beef Sandwich" class="fit-full">
+            <span class="media-tag">FACT 09 / 10</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>THE SMUGGLED CORNED BEEF SANDWICH</h3>
+              <p>On Gemini 3 in 1965, John Young smuggled a corned beef sandwich in his spacesuit pocket and handed it to commander Gus Grissom mid-flight. After one bite, rye bread crumbs floated everywhere into the spacecraft’s electronics—sparking a congressional reprimand and a strict ban on crumbly food.</p>
+            </div>
+            <div class="card-footer">
+              <span>GEMINI 3 MISSION</span>
+              <span>1965</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- FACT 10 -->
+        <article class="fact-card card-success">
+          <div class="card-media">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRl13QJwFcdjqLegdM3hB9Z_q-cbpaiKlLDhCwrrg_dOac-Y3Qkxuacwloj&s=10" alt="Carbonated Drinks and Wet Burps in Space" class="fit-full">
+            <span class="media-tag">FACT 10 / 10</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>FIZZY SODA CAUSES "WET BURPS"</h3>
+              <p>On Earth, gas bubbles rise to the top of soda in your stomach so you can burp air cleanly. In zero gravity, gas and liquid stay mixed together in a foamy sludge—so trying to burp after drinking fizzy soda in orbit makes you throw up warm soda foam into the cabin.</p>
+            </div>
+            <div class="card-footer">
+              <span>SPACE NUTRITION</span>
+              <span>ZERO-G BIOLOGY</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    BEYOND — AN ISRO ODYSSEY • SPACE FUN FACTS &amp; ORBITAL ODDITIES
+  </footer>
+
+</body>
+</html>

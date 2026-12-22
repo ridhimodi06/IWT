@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARTIAN DEEP DIVE — BEYOND | An ISRO Odyssey</title>
+
+  <style>
+    :root {
+      --bg-obsidian: rgb(5, 6, 10);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --solar-gold: rgb(245, 175, 75);
+      --emerald: rgb(72, 199, 142);
+      --coral: rgb(235, 105, 85);
+      --text-main: rgb(248, 250, 252);
+      --text-muted: rgb(172, 182, 200);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes targetPulse {
+      0%   { box-shadow: 0 0 0 2px var(--solar-gold), 0 24px 60px rgba(245, 175, 75, 0.28); }
+      100% { box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55); }
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: -180px;
+      right: -120px;
+      width: 680px;
+      height: 680px;
+      background: radial-gradient(circle, rgba(245, 165, 75, 0.12) 0%, rgba(235, 105, 85, 0.04) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      bottom: -200px;
+      left: -140px;
+      width: 680px;
+      height: 680px;
+      background: radial-gradient(circle, rgba(72, 199, 142, 0.07) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      padding: 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(5, 6, 10, 0.84);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 30;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: var(--text-main);
+    }
+
+    .nav-sub {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--solar-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding-bottom: 6px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--solar-gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease-out;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .details-header {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 125px 36px 50px 36px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .back-link {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--solar-gold);
+      text-decoration: none;
+      margin-bottom: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .back-link:hover { transform: translateX(-5px); }
+
+    .details-header h1 {
+      font-size: 46px;
+      letter-spacing: 7px;
+      margin-bottom: 12px;
+    }
+
+    .details-header p {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 660px;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .quick-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quick-index a {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      transition: all 0.25s ease;
+    }
+
+    .quick-index a:hover { transform: translateY(-2px); }
+
+    .quick-index a.idx-success:hover { color: var(--emerald); border-color: var(--emerald); background: rgba(72, 199, 142, 0.12); }
+    .quick-index a.idx-setback:hover { color: var(--coral); border-color: var(--coral); background: rgba(235, 105, 85, 0.12); }
+    .quick-index a.idx-facts:hover   { color: var(--solar-gold); border-color: var(--solar-gold); background: rgba(245, 175, 75, 0.12); }
+
+    .articles-stream {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 36px 36px 120px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .story-panel {
+      scroll-margin-top: 95px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      background: linear-gradient(155deg, rgba(18, 22, 34, 0.85) 0%, rgba(10, 12, 19, 0.94) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .story-panel:target {
+      animation: targetPulse 2s ease-out;
+    }
+
+    .story-panel:hover { transform: translateY(-4px); }
+
+    .story-panel.theme-success:hover,
+    .story-panel.theme-success:target { border-color: rgba(72, 199, 142, 0.55); }
+    .story-panel.theme-setback:hover,
+    .story-panel.theme-setback:target { border-color: rgba(235, 105, 85, 0.55); }
+    .story-panel.theme-facts:hover,
+    .story-panel.theme-facts:target   { border-color: rgba(245, 175, 75, 0.55); }
+
+    .story-panel.reverse { grid-template-columns: 1.15fr 1fr; }
+    .story-panel.reverse .story-visual { order: 2; }
+
+    .story-visual {
+      position: relative;
+      min-height: 340px;
+      overflow: hidden;
+      background: radial-gradient(circle at center, rgb(18, 24, 38) 0%, rgb(6, 8, 14) 100%);
+    }
+
+    .story-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transition: transform 0.6s ease;
+    }
+
+    .story-visual img.focus-top { object-position: center 22%; }
+    .story-visual img.fit-full  {
+      object-fit: contain;
+      padding: 16px;
+    }
+
+    .story-panel:hover .story-visual img { transform: scale(1.04); }
+
+    .visual-number {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(5, 6, 10, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      z-index: 2;
+    }
+
+    .story-content {
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .story-badge {
+      align-self: flex-start;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      color: var(--bg-obsidian);
+    }
+
+    .theme-success .story-badge { background: var(--emerald); }
+    .theme-setback .story-badge { background: var(--coral); }
+    .theme-facts   .story-badge { background: var(--solar-gold); }
+
+    .story-content h2 {
+      font-size: 26px;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+    }
+
+    .story-content p {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: rgb(202, 211, 226);
+      margin-bottom: 22px;
+    }
+
+    .story-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hl-pill {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--text-main);
+    }
+
+    .theme-success .hl-pill span { color: var(--emerald); font-weight: 700; }
+    .theme-setback .hl-pill span { color: var(--coral); font-weight: 700; }
+    .theme-facts   .hl-pill span { color: var(--solar-gold); font-weight: 700; }
+
+    .story-nav {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .story-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+    }
+
+    .story-nav a:hover { color: var(--text-main); }
+
+    .theme-success .story-nav a.next-rec:hover { color: var(--emerald); }
+    .theme-setback .story-nav a.next-rec:hover { color: var(--coral); }
+    .theme-facts   .story-nav a.next-rec:hover { color: var(--solar-gold); }
+
+    .page-footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 10.5px;
+      letter-spacing: 3.5px;
+      color: rgb(135, 145, 162);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .top-btn {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--solar-gold);
+      text-decoration: none;
+      padding: 10px 20px;
+      border: 1px solid rgba(245, 175, 75, 0.35);
+      border-radius: 999px;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .top-btn:hover {
+      background-color: rgba(245, 175, 75, 0.12);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 900px) {
+      .story-panel,
+      .story-panel.reverse { grid-template-columns: 1fr; }
+      .story-panel.reverse .story-visual { order: 0; }
+      .story-visual { min-height: 220px; }
+      .story-content { padding: 28px 24px; }
+      .details-header h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="navbar">
+    <a href="03.html" class="nav-brand">
+      <span class="nav-logo">BEYOND</span>
+      <span class="nav-sub">/ ISRO</span>
+    </a>
+    <div class="nav-links">
+      <a href="03.html">HOME</a>
+      <a href="solar.html">SOLAR</a>
+      <a href="04_moon.html">MOON</a>
+      <a href="orbit.html">ORBIT</a>
+      <a href="mars.html" class="active">MARS</a>
+      <a href="earth.html">EARTH</a>
+    </div>
+  </nav>
+
+  <!-- HEADER & 9-CARD QUICK JUMP BAR -->
+  <header class="details-header">
+    <a href="mars_missions.html" class="back-link">&larr; BACK TO MARTIAN CHRONICLES</a>
+    <h1>MARTIAN MISSION RECORDS</h1>
+    <p>Complete visual breakdown of Mangalyaan’s maiden Mars orbit insertion, its orbital slingshot math, and Red Planet extremes.</p>
+
+    <div class="quick-index">
+      <a href="#maiden-orbit" class="idx-success">01. MAIDEN ORBIT</a>
+      <a href="#eighteen-months" class="idx-success">02. 18-MONTH BUILD</a>
+      <a href="#eight-years" class="idx-success">03. 8 YEARS ACTIVE</a>
+      <a href="#slingshot-gambit" class="idx-setback">04. SLINGSHOT GAMBIT</a>
+      <a href="#lam-wakeup" class="idx-setback">05. 300-DAY SLEEP</a>
+      <a href="#2022-eclipse" class="idx-setback">06. 2022 ECLIPSE</a>
+      <a href="#frugal-budget" class="idx-facts">07. $74M BUDGET</a>
+      <a href="#olympus-mons" class="idx-facts">08. OLYMPUS MONS</a>
+      <a href="#blue-sunsets" class="idx-facts">09. BLUE SUNSETS</a>
+    </div>
+  </header>
+
+  <main class="articles-stream">
+
+    <!-- CARD 01 -->
+    <article id="maiden-orbit" class="story-panel theme-success">
+      <div class="story-visual">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRs0oPxk8hoqCDMDKyiCDk_mxp8w9821nXQ0gbwrNVgdA&s=10" alt="Mangalyaan Mars Orbit Insertion" class="fit-full">
+        <span class="visual-number">RECORD 01 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">MANGALYAAN • SEPTEMBER 24, 2014</span>
+        <h2>FIRST-ATTEMPT ORBIT INSERTION</h2>
+        <p>
+          After a 10-month, 666-million-kilometer cruise across interplanetary space, ISRO’s Mars Orbiter Mission (Mangalyaan) fired its main liquid engine for 24 minutes on September 24, 2014 to brake into Martian orbit. With that burn, India became the first Asian nation to reach Mars—and the very first country in history to succeed on its maiden try.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>RECORD:</span> World’s First Maiden-Try Success</div>
+          <div class="hl-pill"><span>BURN TIME:</span> 24 Minutes Autonomous</div>
+        </div>
+        <div class="story-nav">
+          <a href="mars_missions.html#success">&larr; MANGALYAAN SECTION</a>
+          <a href="#eighteen-months" class="next-rec">NEXT: 02. 18-MONTH BUILD &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 02 -->
+    <article id="eighteen-months" class="story-panel reverse theme-success">
+      <div class="story-visual">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSuMHVbnnNGlCbsTycLUI3VXDPShECICo7MjYPkRpwVFcpyZ_Yrxg9VBADZ&s=10" alt="Mangalyaan Cleanroom Integration" class="focus-top">
+        <span class="visual-number">RECORD 02 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">MANGALYAAN • RAPID ENGINEERING</span>
+        <h2>BUILT IN JUST 18 MONTHS</h2>
+        <p>
+          Earth and Mars align for a fuel-efficient launch window only once every 26 months. Approved in August 2012, ISRO engineers designed, fabricated, tested, and integrated the 1,337 kg spacecraft and five scientific payloads in just 18 months—launching on time on November 5, 2013 aboard PSLV-C25.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>TIMELINE:</span> 18 Months Concept to Pad</div>
+          <div class="hl-pill"><span>MASS:</span> 1,337 kg Spacecraft</div>
+        </div>
+        <div class="story-nav">
+          <a href="mars_missions.html#success">&larr; MANGALYAAN SECTION</a>
+          <a href="#eight-years" class="next-rec">NEXT: 03. 8 YEARS ACTIVE &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 03 -->
+    <article id="eight-years" class="story-panel theme-success">
+      <div class="story-visual">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkbtwrrnbmofc0vAOcs-DfbWX_DQ6lu1JXlTVyXs20N4X2d0LglX1vNAnN&s=10" alt="Mars Full Disk Photo by MOM" class="fit-full">
+        <span class="visual-number">RECORD 03 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">MANGALYAAN • ENDURANCE</span>
+        <h2>8 YEARS OF MARTIAN DATA</h2>
+        <p>
+          Originally built as a 6-month technology demonstrator, Mangalyaan’s highly elliptical orbit let its Mars Color Camera (MCC) capture rare full-disk portraits of the entire Red Planet—something low-altitude orbiters cannot do. Over 8 years, MOM transmitted over 1,100 images, mapped dust storms, and photographed Mars’s moon Phobos up close.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>DESIGN LIFE:</span> 6 Months</div>
+          <div class="hl-pill"><span>ACTUAL LIFE:</span> 8 Years (16x Longer)</div>
+        </div>
+        <div class="story-nav">
+          <a href="mars_missions.html#success">&larr; MANGALYAAN SECTION</a>
+          <a href="#slingshot-gambit" class="next-rec">NEXT: 04. SLINGSHOT GAMBIT &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 04 -->
+    <article id="slingshot-gambit" class="story-panel reverse theme-setback">
+      <div class="story-visual">
+        <img src="https://www.engineersgarage.com/wp-content/uploads/2019/07/Mars-Transfer-Trajectory.jpg" alt="Earth Slingshot Orbit Raising" class="fit-full">
+        <span class="visual-number">RECORD 04 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">CHALLENGE • ORBITAL MECHANICS</span>
+        <h2>THE SLINGSHOT WORKAROUND</h2>
+        <p>
+          Because ISRO’s heavier GSLV rocket was still undergoing upgrades in 2013, Mangalyaan had to fly on the lighter PSLV-XL—which lacked the brute thrust to hurl a probe straight to Mars. ISRO solved this with celestial ballet: firing small thrusters at perigee six times over a month to stretch Earth’s gravity into a cosmic slingshot.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>MANEUVERS:</span> 6 Earth Orbit-Raising Burns</div>
+          <div class="hl-pill"><span>ESCAPE VELOCITY:</span> 11.2 km/s Achieved</div>
+        </div>
+        <div class="story-nav">
+          <a href="mars_missions.html#setback">&larr; ENGINEERING GAMBITS</a>
+          <a href="#lam-wakeup" class="next-rec">NEXT: 05. 300-DAY SLEEP &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 05 -->
+    <article id="lam-wakeup" class="story-panel theme-setback">
+      <div class="story-visual">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSm2sDf-w-IBZfJ58vWRGLC0GxE74OJsn7CTxifafOa9zhz1JkXNiZ9hZVO&s=10" alt="Liquid Apogee Motor Wakeup">
+        <span class="visual-number">RECORD 05 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">RISK • DEEP-SPACE HIBERNATION</span>
+        <h2>300-DAY ENGINE HIBERNATION</h2>
+        <p>
+          After leaving Earth’s orbit on December 1, 2013, Mangalyaan’s main 440-Newton Liquid Apogee Motor (LAM) was shut down for nearly 300 days in freezing deep space. Two days before Mars arrival, ISRO ran a tense 4-second wake-up test burn—proving the propellant valves hadn’t seized and ensuring a flawless orbital capture.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>DORMANT TIME:</span> ~300 Days</div>
+          <div class="hl-pill"><span>TEST BURN:</span> 4 Seconds (Sept 22, 2014)</div>
+        </div>
+        <div class="story-nav">
+          <a href="mars_missions.html#setback">&larr; ENGINEERING GAMBITS</a>
+          <a href="#2022-eclipse" class="next-rec">NEXT: 06. 2022 ECLIPSE &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 06 -->
+    <article id="2022-eclipse" class="story-panel reverse theme-setback">
+      <div class="story-visual">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcFIGuvmNRnzZfAqRtAnCyxSVtIzqqYs5dQTomqHXr3XN87eSY6rlmrok&s=10" alt="2022 Martian Solar Eclipse">
+        <span class="visual-number">RECORD 06 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">END OF MISSION • APRIL 2022</span>
+        <h2>2022 ECLIPSE BATTERY DRAIN</h2>
+        <p>
+          Mangalyaan’s onboard battery was engineered to survive eclipses lasting up to 1 hour and 40 minutes. In April 2022—after eight years of service and depleted attitude fuel—a rare series of prolonged eclipses plunged MOM into Mars’s shadow for 7.5 hours, draining its battery beyond safe recovery limits.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>BATTERY LIMIT:</span> 100 Minutes</div>
+          <div class="hl-pill"><span>2022 ECLIPSE:</span> 7.5 Hours in Shadow</div>
+        </div>
+        <div class="story-nav">
+          <a href="mars_missions.html#setback">&larr; ENGINEERING GAMBITS</a>
+          <a href="#frugal-budget" class="next-rec">NEXT: 07. $74M BUDGET &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 07 -->
+    <article id="frugal-budget" class="story-panel theme-facts">
+      <div class="story-visual">
+        <img src="https://cdn.mos.cms.futurecdn.net/VDhrqiAJ4isLzCBkSmWiFR.jpg" alt="Frugal Interplanetary Engineering" class="fit-full">
+        <span class="visual-number">RECORD 07 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">MARTIAN CURIOSITY • FRUGAL GENIUS</span>
+        <h2>CHEAPER THAN A HOLLYWOOD FILM</h2>
+        <p>
+          ISRO built and launched Mangalyaan for ₹450 crore (about $74 million)—less than the $100 million production budget of the Hollywood space thriller Gravity, and roughly one-tenth the cost of NASA’s MAVEN Mars orbiter launched the very same month. Modular reuse of proven Chandrayaan-1 avionics made it possible.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>TOTAL COST:</span> ₹450 Crore ($74M)</div>
+          <div class="hl-pill"><span>PER KILOMETER:</span> ~₹7 / km to Mars</div>
+        </div>
+        <div class="story-nav">
+          <a href="mars_missions.html#facts">&larr; MARTIAN FACTS SECTION</a>
+          <a href="#olympus-mons" class="next-rec">NEXT: 08. OLYMPUS MONS &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 08 -->
+    <article id="olympus-mons" class="story-panel reverse theme-facts">
+      <div class="story-visual">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlLRDbgWO4GH-A3UP5l7YkfOKvm9mMw89Vlk6Va8i3w2Mb7jLjGh7NRN-d&s=10" alt="Olympus Mons Volcano on Mars">
+        <span class="visual-number">RECORD 08 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">MARTIAN CURIOSITY • EXTREME GEOLOGY</span>
+        <h2>21 KM TALL OLYMPUS MONS</h2>
+        <p>
+          Mars is home to Olympus Mons, the largest volcano in the entire Solar System. Towering 21.9 kilometers high—nearly two and a half times the height of Mount Everest above sea level—its base stretches 600 kilometers wide, roughly the size of an entire country, because Mars lacks moving tectonic plates to cut off lava hotspots.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>HEIGHT:</span> 21.9 km (2.5x Everest)</div>
+          <div class="hl-pill"><span>WIDTH:</span> ~600 km Across</div>
+        </div>
+        <div class="story-nav">
+          <a href="mars_missions.html#facts">&larr; MARTIAN FACTS SECTION</a>
+          <a href="#blue-sunsets" class="next-rec">NEXT: 09. BLUE SUNSETS &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 09 -->
+    <article id="blue-sunsets" class="story-panel theme-facts">
+      <div class="story-visual">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSmgaVidKiLRWVb2N_cihm-RjoJAn0qahsur5eRa55FYR138tHlB-yr60qY&s=10" alt="Blue Sunset on Mars">
+        <span class="visual-number">RECORD 09 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">MARTIAN CURIOSITY • ATMOSPHERE &amp; LAG</span>
+        <h2>BLUE SUNSETS &amp; 24-MIN RADIO LAG</h2>
+        <p>
+          On Earth, sky is blue by day and sunsets glow red; on Mars, fine iron-oxide dust scatters red light during the day and lets cool blue light pierce through around the Sun at dusk. Meanwhile, because Mars orbits up to 400 million km away, radio commands from Bengaluru take up to 24 minutes one-way—forcing spacecraft to think for themselves.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>SUNSET COLOR:</span> Cool Blue Halo</div>
+          <div class="hl-pill"><span>SIGNAL LAG:</span> 4 to 24 Minutes One-Way</div>
+        </div>
+        <div class="story-nav">
+          <a href="mars_missions.html#facts">&larr; MARTIAN FACTS SECTION</a>
+          <a href="mars.html" class="next-rec">FINISH CHAPTER: MARS HOME &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="page-footer">
+    <div class="footer-links">
+      <a href="#top" class="top-btn">&uarr; BACK TO TOP</a>
+      <a href="mars_missions.html" class="top-btn">MARTIAN CHRONICLES</a>
+      <a href="mars.html" class="top-btn">MARS OVERVIEW</a>
+    </div>
+    BEYOND — AN ISRO ODYSSEY • DOCUMENTING INDIA'S DEEP SPACE VOYAGES
+  </footer>
+
+</body>
+</html>

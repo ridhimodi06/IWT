@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUNAR CHRONICLES — BEYOND | An ISRO Odyssey</title>
+
+  <style>
+    :root {
+      --bg-obsidian: rgb(5, 6, 10);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --solar-gold: rgb(245, 175, 75);
+      --emerald: rgb(72, 199, 142);
+      --coral: rgb(235, 105, 85);
+      --text-main: rgb(248, 250, 252);
+      --text-muted: rgb(168, 178, 196);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes targetSpotlight {
+      0%   { background-color: rgba(245, 175, 75, 0.14); border-radius: 20px; }
+      100% { background-color: transparent; }
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: -160px;
+      right: -120px;
+      width: 650px;
+      height: 650px;
+      background: radial-gradient(circle, rgba(245, 165, 75, 0.14) 0%, rgba(235, 105, 85, 0.04) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* TOP NAVIGATION BAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      padding: 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(5, 6, 10, 0.84);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 30;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: var(--text-main);
+    }
+
+    .nav-sub {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--solar-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding-bottom: 6px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--solar-gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease-out;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    /* HERO BANNER */
+    .hero-banner {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 105px auto 0 auto;
+      padding: 0 36px;
+      animation: fadeUp 0.7s ease-out both;
+    }
+
+    .hero-visual-box {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(245, 175, 75, 0.28);
+      background: linear-gradient(90deg, rgba(5, 6, 10, 0.94) 38%, rgba(5, 6, 10, 0.28) 100%),
+                  url('https://i.pinimg.com/736x/4a/3a/50/4a3a50f93fddd5a8eb07db8cca141214.jpg') right center/cover no-repeat;
+      padding: 46px 44px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .back-link {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--solar-gold);
+      text-decoration: none;
+      margin-bottom: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .back-link:hover {
+      transform: translateX(-5px);
+    }
+
+    .hero-visual-box h1 {
+      font-size: 46px;
+      letter-spacing: 7px;
+      margin-bottom: 10px;
+    }
+
+    .hero-tagline {
+      font-size: 14.5px;
+      color: rgb(215, 222, 235);
+      max-width: 540px;
+      margin-bottom: 26px;
+      line-height: 1.6;
+    }
+
+    .jump-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .jump-pills a {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-decoration: none;
+      padding: 10px 18px;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+      transition: transform 0.25s ease;
+    }
+
+    .jump-pills a:hover { transform: translateY(-2px); }
+
+    .pill-success { color: var(--emerald); border: 1px solid rgba(72, 199, 142, 0.45); background: rgba(72, 199, 142, 0.12); }
+    .pill-setback { color: var(--coral); border: 1px solid rgba(235, 105, 85, 0.45); background: rgba(235, 105, 85, 0.12); }
+    .pill-facts   { color: var(--solar-gold); border: 1px solid rgba(245, 175, 75, 0.45); background: rgba(245, 175, 75, 0.12); }
+
+    .content-wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 20px 36px 110px 36px;
+    }
+
+    .topic-block {
+      scroll-margin-top: 90px;
+      padding: 64px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      animation: fadeUp 0.8s ease-out both;
+    }
+
+    .topic-block:target {
+      animation: targetSpotlight 1.8s ease-out;
+    }
+
+    .topic-block:last-child { border-bottom: none; }
+
+    .topic-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      color: var(--bg-obsidian);
+    }
+
+    .badge-success { background-color: var(--emerald); }
+    .badge-setback { background-color: var(--coral); }
+    .badge-facts   { background-color: var(--solar-gold); }
+
+    .topic-block h2 {
+      font-size: 30px;
+      letter-spacing: 4px;
+      margin-bottom: 8px;
+    }
+
+    .topic-short-sub {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .quick-pills-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .stat-chip {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(72, 199, 142, 0.25);
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12.5px;
+      letter-spacing: 1px;
+    }
+
+    .stat-chip strong { color: var(--emerald); }
+
+    /* PHOTO-RICH CLICKABLE CARDS (UNIFORM 155PX MEDIA) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .clickable-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-decoration: none;
+      color: inherit;
+      background: rgba(16, 20, 30, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .clickable-card:hover {
+      transform: translateY(-7px);
+    }
+
+    .card-success:hover { border-color: var(--emerald); box-shadow: 0 16px 36px rgba(72, 199, 142, 0.18); }
+    .card-setback:hover { border-color: var(--coral); box-shadow: 0 16px 36px rgba(235, 105, 85, 0.18); }
+    .card-facts:hover   { border-color: var(--solar-gold); box-shadow: 0 16px 36px rgba(245, 175, 75, 0.18); }
+
+    .card-media {
+      position: relative;
+      height: 155px;
+      width: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at center, rgb(18, 24, 38) 0%, rgb(6, 8, 14) 100%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transition: transform 0.55s ease;
+    }
+
+    .card-media img.focus-top    { object-position: center 22%; }
+    .card-media img.focus-bottom { object-position: center 78%; }
+    .card-media img.fit-full     {
+      object-fit: contain;
+      padding: 6px;
+    }
+
+    .clickable-card:hover .card-media img {
+      transform: scale(1.07);
+    }
+
+    .media-tag {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(5, 6, 10, 0.82);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      z-index: 2;
+    }
+
+    .card-body {
+      padding: 22px 22px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-grow: 1;
+    }
+
+    .card-body h3 {
+      font-size: 15.5px;
+      letter-spacing: 1.8px;
+      margin-bottom: 8px;
+    }
+
+    .card-body p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .card-footer {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .card-footer span:last-child {
+      transition: transform 0.3s ease;
+    }
+
+    .clickable-card:hover .card-footer span:last-child {
+      transform: translateX(5px);
+    }
+
+    .card-success .card-footer { color: var(--emerald); }
+    .card-setback .card-footer { color: var(--coral); }
+    .card-facts .card-footer   { color: var(--solar-gold); }
+
+    .page-footer {
+      text-align: center;
+      padding: 36px 20px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 10px;
+      letter-spacing: 3.5px;
+      color: rgb(135, 145, 162);
+    }
+
+    @media (max-width: 900px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .hero-visual-box h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="navbar">
+    <a href="03.html" class="nav-brand">
+      <span class="nav-logo">BEYOND</span>
+      <span class="nav-sub">/ ISRO</span>
+    </a>
+    <div class="nav-links">
+      <a href="03.html">HOME</a>
+      <a href="solar.html">SOLAR</a>
+      <a href="04_moon.html" class="active">MOON</a>
+      <a href="orbit.html">ORBIT</a>
+      <a href="mars.html">MARS</a>
+      <a href="earth.html">EARTH</a>
+    </div>
+  </nav>
+
+  <!-- VISUAL HERO HEADER -->
+  <header class="hero-banner">
+    <div class="hero-visual-box">
+      <a href="04_moon.html#details" class="back-link">&larr; BACK TO MOON OVERVIEW</a>
+      <h1>LUNAR CHRONICLES</h1>
+      <p class="hero-tagline">Click any card below to jump directly to its full scientific record, landing telemetry, and lunar discoveries.</p>
+
+      <div class="jump-pills">
+        <a href="#success" class="pill-success">01. CHANDRAYAAN-3</a>
+        <a href="#setback" class="pill-setback">02. SETBACKS</a>
+        <a href="#facts" class="pill-facts">03. LUNAR FACTS</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="content-wrapper">
+
+    <!-- ===================================== -->
+    <!-- SECTION 01: CHANDRAYAAN-3 LANDING     -->
+    <!-- ===================================== -->
+    <section id="success" class="topic-block">
+      <span class="topic-badge badge-success">01 / SUCCESSFUL MISSION</span>
+      <h2>CHANDRAYAAN-3 LANDING</h2>
+      <p class="topic-short-sub">India becomes the first nation to softly land near the Moon’s rugged south polar region.</p>
+
+      <div class="quick-pills-row">
+        <div class="stat-chip">🚀 <strong>LVM3-M4</strong> Launch</div>
+        <div class="stat-chip">📍 <strong>69.37°S</strong> Shiv Shakti Point</div>
+        <div class="stat-chip">🤖 <strong>Pragyan</strong> 101m Traverse</div>
+        <div class="stat-chip">🧪 <strong>Sulphur</strong> Confirmed</div>
+      </div>
+
+      <div class="cards-grid">
+        <a href="moon_details.html#south-pole" class="clickable-card card-success">
+          <div class="card-media">
+            <img src="https://ichef.bbci.co.uk/news/480/cpsprodpb/D2BF/production/_131115935_whatsappimage2023-09-18at1.20.20pm.jpg.webp" alt="Vikram Lander at South Pole">
+            <span class="media-tag">RECORD 01</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>SOUTH POLE TOUCHDOWN</h3>
+              <p>Vikram landed gently at 69.37°S on August 23, 2023—making India #1 at the lunar south pole.</p>
+            </div>
+            <div class="card-footer">
+              <span>OPEN RECORD 01</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="moon_details.html#pragyan-rover" class="clickable-card card-success">
+          <div class="card-media">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrk3u0xSJRKgauMp35epjSfNq-nk78s9b9932CKfP-3VGos54kwrZgC0sS&s=10" alt="Pragyan Rover on Lunar Surface">
+            <span class="media-tag">RECORD 02</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>PRAGYAN SULPHUR FIND</h3>
+              <p>Six-wheeled rover rolled 101 meters and confirmed sulphur, aluminum, calcium, and iron in lunar soil.</p>
+            </div>
+            <div class="card-footer">
+              <span>OPEN RECORD 02</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="moon_details.html#vikram-hop" class="clickable-card card-success">
+          <div class="card-media">
+            <img src="https://c.ndtvimg.com/2023-08/amdhuusk_pragyan-rover-clicked-an-image-of-vikram-lander-twitter_625x300_30_August_23.jpg" alt="Vikram Hop Experiment">
+            <span class="media-tag">RECORD 03</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>VIKRAM HOP &amp; RETURN</h3>
+              <p>Engines fired again on the Moon to hop 40 cm—proving tech for future lunar sample-return missions.</p>
+            </div>
+            <div class="card-footer">
+              <span>OPEN RECORD 03</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- SECTION 02: SETBACK & REDESIGN        -->
+    <!-- ===================================== -->
+    <section id="setback" class="topic-block">
+      <span class="topic-badge badge-setback">02 / SETBACK &amp; REDESIGN</span>
+      <h2>2.1 KM HEARTBREAK &amp; REBUILD</h2>
+      <p class="topic-short-sub">How thermal glitches and a 2.1 km braking failure engineered India’s strongest lander.</p>
+
+      <div class="cards-grid">
+        <a href="moon_details.html#ch1-overheat" class="clickable-card card-setback">
+          <div class="card-media">
+            <img src="https://cdn.mos.cms.futurecdn.net/pTtaCqHnTB7PS55DAD7kER-620-80.jpg" alt="Chandrayaan-1 Orbiter">
+            <span class="media-tag">RECORD 04</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>2009 STAR-SENSOR LOSS</h3>
+              <p>Chandrayaan-1 overheated in harsh lunar radiation, ending radio contact after 312 days.</p>
+            </div>
+            <div class="card-footer">
+              <span>OPEN RECORD 04</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="moon_details.html#ch2-anomaly" class="clickable-card card-setback">
+          <div class="card-media">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzIVdtG0DPJqzZFNNJl2Nv3hMn30jeBCrH2-hVziaNWw&s=10" alt="Chandrayaan-2 Descent">
+            <span class="media-tag">RECORD 05</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>2.1 KM BRAKING ANOMALY</h3>
+              <p>In 2019, higher-than-expected thruster force tilted Vikram just 2.1 km above the lunar surface.</p>
+            </div>
+            <div class="card-footer">
+              <span>OPEN RECORD 05</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="moon_details.html#failure-design" class="clickable-card card-setback">
+          <div class="card-media">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTh0hStKIWYh-04eD11EcG6-8kRkc93Od_aGUrkm5zI_jmYgzm4QG4gUrM&s=10" alt="Chandrayaan-3 Reinforced Legs">
+            <span class="media-tag">RECORD 06</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>FAILURE-BASED REDESIGN</h3>
+              <p>ISRO widened the landing zone 40x, strengthened legs, and added extra fuel &amp; solar panels.</p>
+            </div>
+            <div class="card-footer">
+              <span>OPEN RECORD 06</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===================================== -->
+    <!-- SECTION 03: LUNAR CURIOSITIES         -->
+    <!-- ===================================== -->
+    <section id="facts" class="topic-block">
+      <span class="topic-badge badge-facts">03 / LUNAR CURIOSITIES</span>
+      <h2>SECRETS OF THE MOON</h2>
+      <p class="topic-short-sub">Surprising lunar discoveries and extreme conditions at the Moon’s south pole.</p>
+
+      <div class="cards-grid">
+        <a href="moon_details.html#lunar-water" class="clickable-card card-facts">
+          <div class="card-media">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdYakAeqoiwhlhbXxMzX6VYmigTMdP8TATehvmQcwr4J4IWrd0GcGTn6U&s=10" alt="Water Molecules on the Moon">
+            <span class="media-tag">RECORD 07</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>WATER ON THE MOON</h3>
+              <p>Chandrayaan-1’s M3 sensor proved the Moon isn’t bone-dry—detecting hydroxyl &amp; water ice.</p>
+            </div>
+            <div class="card-footer">
+              <span>OPEN RECORD 07</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="moon_details.html#cold-traps" class="clickable-card card-facts">
+          <div class="card-media">
+            <img src="https://www.lpi.usra.edu/lunar/lunar-south-pole-atlas/images/300dpi/3D_Shackleton-Henson-Ridge_Annotated.jpg" alt="Permanently Shadowed Craters">
+            <span class="media-tag">RECORD 08</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>-230°C ETERNAL SHADOWS</h3>
+              <p>South pole crater floors haven’t seen sunlight in billions of years, trapping ancient ice.</p>
+            </div>
+            <div class="card-footer">
+              <span>OPEN RECORD 08</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+
+        <a href="moon_details.html#lunar-night" class="clickable-card card-facts">
+          <div class="card-media">
+            <img src="https://cdn.mos.cms.futurecdn.net/v2/t:31,l:0,cw:600,ch:337,q:80,w:600/SpksiPZzxeCy2LcDT24Ei6.jpg" alt="Lunar Night Freeze">
+            <span class="media-tag">RECORD 09</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>14-DAY LUNAR NIGHT FREEZE</h3>
+              <p>One lunar night lasts 14 Earth days, plunging temperatures below -180°C without solar power.</p>
+            </div>
+            <div class="card-footer">
+              <span>OPEN RECORD 09</span>
+              <span>&rarr;</span>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="page-footer">
+    BEYOND — AN ISRO ODYSSEY • DOCUMENTING INDIA'S DEEP SPACE VOYAGES
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUNAR DEEP DIVE — BEYOND | An ISRO Odyssey</title>
+
+  <style>
+    :root {
+      --bg-obsidian: rgb(5, 6, 10);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --solar-gold: rgb(245, 175, 75);
+      --emerald: rgb(72, 199, 142);
+      --coral: rgb(235, 105, 85);
+      --text-main: rgb(248, 250, 252);
+      --text-muted: rgb(172, 182, 200);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      overflow-x: hidden;
+    }
+
+    @keyframes targetPulse {
+      0%   { box-shadow: 0 0 0 2px var(--solar-gold), 0 24px 60px rgba(245, 175, 75, 0.28); }
+      100% { box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55); }
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: -180px;
+      right: -120px;
+      width: 680px;
+      height: 680px;
+      background: radial-gradient(circle, rgba(245, 165, 75, 0.12) 0%, rgba(235, 105, 85, 0.04) 45%, transparent 72%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      bottom: -200px;
+      left: -140px;
+      width: 680px;
+      height: 680px;
+      background: radial-gradient(circle, rgba(72, 199, 142, 0.07) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 70px;
+      padding: 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: rgba(5, 6, 10, 0.84);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 30;
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .nav-logo {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 6px;
+      color: var(--text-main);
+    }
+
+    .nav-sub {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--solar-gold);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      position: relative;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding-bottom: 6px;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1.5px;
+      background-color: var(--solar-gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.3s ease-out;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--text-main);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .details-header {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 125px 36px 50px 36px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .back-link {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: var(--solar-gold);
+      text-decoration: none;
+      margin-bottom: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .back-link:hover {
+      transform: translateX(-5px);
+    }
+
+    .details-header h1 {
+      font-size: 46px;
+      letter-spacing: 7px;
+      margin-bottom: 12px;
+    }
+
+    .details-header p {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 660px;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .quick-index {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .quick-index a {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      transition: all 0.25s ease;
+    }
+
+    .quick-index a:hover { transform: translateY(-2px); }
+
+    .quick-index a.idx-success:hover { color: var(--emerald); border-color: var(--emerald); background: rgba(72, 199, 142, 0.12); }
+    .quick-index a.idx-setback:hover { color: var(--coral); border-color: var(--coral); background: rgba(235, 105, 85, 0.12); }
+    .quick-index a.idx-facts:hover   { color: var(--solar-gold); border-color: var(--solar-gold); background: rgba(245, 175, 75, 0.12); }
+
+    .articles-stream {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 36px 36px 120px 36px;
+      display: flex;
+      flex-direction: column;
+      gap: 44px;
+    }
+
+    .story-panel {
+      scroll-margin-top: 95px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      background: linear-gradient(155deg, rgba(18, 22, 34, 0.85) 0%, rgba(10, 12, 19, 0.94) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .story-panel:target {
+      animation: targetPulse 2s ease-out;
+    }
+
+    .story-panel:hover {
+      transform: translateY(-4px);
+    }
+
+    .story-panel.theme-success:hover,
+    .story-panel.theme-success:target { border-color: rgba(72, 199, 142, 0.55); }
+    .story-panel.theme-setback:hover,
+    .story-panel.theme-setback:target { border-color: rgba(235, 105, 85, 0.55); }
+    .story-panel.theme-facts:hover,
+    .story-panel.theme-facts:target   { border-color: rgba(245, 175, 75, 0.55); }
+
+    .story-panel.reverse {
+      grid-template-columns: 1.15fr 1fr;
+    }
+
+    .story-panel.reverse .story-visual {
+      order: 2;
+    }
+
+    .story-visual {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 340px;
+      overflow: hidden;
+      background: radial-gradient(circle at center, rgb(18, 24, 38) 0%, rgb(6, 8, 14) 100%);
+    }
+
+    .story-visual img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center center;
+      transition: transform 0.6s ease;
+    }
+
+    .story-visual img.focus-top { object-position: center 22%; }
+    .story-visual img.fit-full  {
+      object-fit: contain;
+      padding: 16px;
+    }
+
+    .story-panel:hover .story-visual img {
+      transform: scale(1.04);
+    }
+
+    .visual-number {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: rgba(5, 6, 10, 0.82);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      z-index: 2;
+    }
+
+    .story-content {
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .story-badge {
+      align-self: flex-start;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      color: var(--bg-obsidian);
+    }
+
+    .theme-success .story-badge { background: var(--emerald); }
+    .theme-setback .story-badge { background: var(--coral); }
+    .theme-facts   .story-badge { background: var(--solar-gold); }
+
+    .story-content h2 {
+      font-size: 26px;
+      letter-spacing: 3px;
+      margin-bottom: 14px;
+    }
+
+    .story-content p {
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: rgb(202, 211, 226);
+      margin-bottom: 22px;
+    }
+
+    .story-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hl-pill {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      padding: 7px 13px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      color: var(--text-main);
+    }
+
+    .theme-success .hl-pill span { color: var(--emerald); font-weight: 700; }
+    .theme-setback .hl-pill span { color: var(--coral); font-weight: 700; }
+    .theme-facts   .hl-pill span { color: var(--solar-gold); font-weight: 700; }
+
+    .story-nav {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .story-nav a {
+      text-decoration: none;
+      color: var(--text-muted);
+      transition: color 0.25s ease;
+    }
+
+    .story-nav a:hover { color: var(--text-main); }
+
+    .theme-success .story-nav a.next-rec:hover { color: var(--emerald); }
+    .theme-setback .story-nav a.next-rec:hover { color: var(--coral); }
+    .theme-facts   .story-nav a.next-rec:hover { color: var(--solar-gold); }
+
+    .page-footer {
+      text-align: center;
+      padding: 40px 20px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 10.5px;
+      letter-spacing: 3.5px;
+      color: rgb(135, 145, 162);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .top-btn {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      color: var(--solar-gold);
+      text-decoration: none;
+      padding: 10px 20px;
+      border: 1px solid rgba(245, 175, 75, 0.35);
+      border-radius: 999px;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .top-btn:hover {
+      background-color: rgba(245, 175, 75, 0.12);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 900px) {
+      .story-panel,
+      .story-panel.reverse { grid-template-columns: 1fr; }
+      .story-panel.reverse .story-visual { order: 0; }
+      .story-visual { min-height: 220px; }
+      .story-content { padding: 28px 24px; }
+      .details-header h1 { font-size: 32px; }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- TOP NAVIGATION BAR -->
+  <nav class="navbar">
+    <a href="03.html" class="nav-brand">
+      <span class="nav-logo">BEYOND</span>
+      <span class="nav-sub">/ ISRO</span>
+    </a>
+    <div class="nav-links">
+      <a href="03.html">HOME</a>
+      <a href="solar.html">SOLAR</a>
+      <a href="04_moon.html" class="active">MOON</a>
+      <a href="orbit.html">ORBIT</a>
+      <a href="mars.html">MARS</a>
+      <a href="earth.html">EARTH</a>
+    </div>
+  </nav>
+
+  <!-- HEADER & 9-CARD QUICK JUMP BAR -->
+  <header class="details-header">
+    <a href="moon_missions.html" class="back-link">&larr; BACK TO LUNAR CHRONICLES</a>
+    <h1>LUNAR MISSION RECORDS</h1>
+    <p>Complete visual breakdown of Chandrayaan-3’s south polar touchdown, the 2019 setback that forged it, and hidden lunar physics.</p>
+
+    <div class="quick-index">
+      <a href="#south-pole" class="idx-success">01. SOUTH POLE LANDING</a>
+      <a href="#pragyan-rover" class="idx-success">02. PRAGYAN ROVER</a>
+      <a href="#vikram-hop" class="idx-success">03. VIKRAM HOP</a>
+      <a href="#ch1-overheat" class="idx-setback">04. 2009 SENSOR LOSS</a>
+      <a href="#ch2-anomaly" class="idx-setback">05. 2.1 KM ANOMALY</a>
+      <a href="#failure-design" class="idx-setback">06. FAILURE REDESIGN</a>
+      <a href="#lunar-water" class="idx-facts">07. WATER ON MOON</a>
+      <a href="#cold-traps" class="idx-facts">08. -230°C SHADOWS</a>
+      <a href="#lunar-night" class="idx-facts">09. 14-DAY NIGHT</a>
+    </div>
+  </header>
+
+  <main class="articles-stream">
+
+    <!-- CARD 01 -->
+    <article id="south-pole" class="story-panel theme-success">
+      <div class="story-visual">
+        <img src="https://ichef.bbci.co.uk/news/480/cpsprodpb/D2BF/production/_131115935_whatsappimage2023-09-18at1.20.20pm.jpg.webp" alt="Vikram Lander Touchdown" class="focus-top">
+        <span class="visual-number">RECORD 01 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">CHANDRAYAAN-3 • AUGUST 23, 2023</span>
+        <h2>SOUTH POLE TOUCHDOWN</h2>
+        <p>
+          On August 23, 2023, Chandrayaan-3’s Vikram lander guided itself autonomously down through crater-strewn terrain to touch down softly at 69.37°S latitude—a landing site officially named Shiv Shakti Point. With that touchdown, India became the fourth nation to land on the Moon and the very first to reach its uncharted south polar region.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>SITE:</span> Shiv Shakti Point (69.37°S)</div>
+          <div class="hl-pill"><span>ACHIEVEMENT:</span> World’s First South Pole Landing</div>
+        </div>
+        <div class="story-nav">
+          <a href="moon_missions.html#success">&larr; CHANDRAYAAN-3 SECTION</a>
+          <a href="#pragyan-rover" class="next-rec">NEXT: 02. PRAGYAN ROVER &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 02 -->
+    <article id="pragyan-rover" class="story-panel reverse theme-success">
+      <div class="story-visual">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrk3u0xSJRKgauMp35epjSfNq-nk78s9b9932CKfP-3VGos54kwrZgC0sS&s=10" alt="Pragyan Rover Chemical Analysis">
+        <span class="visual-number">RECORD 02 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">CHANDRAYAAN-3 • SURFACE SCIENCE</span>
+        <h2>PRAGYAN SULPHUR DISCOVERY</h2>
+        <p>
+          Rolling down Vikram’s ramp onto powdery lunar regolith, the 26 kg solar-powered Pragyan rover traversed over 101 meters during a single lunar day. Its Laser-Induced Breakdown Spectroscope (LIBS) zapped lunar soil with high-energy laser pulses—unambiguously confirming the presence of sulphur near the south pole alongside aluminum, calcium, iron, and oxygen.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>DISTANCE:</span> 101.4 Meters Traversed</div>
+          <div class="hl-pill"><span>KEY FIND:</span> Sulphur Confirmed In-Situ</div>
+        </div>
+        <div class="story-nav">
+          <a href="moon_missions.html#success">&larr; CHANDRAYAAN-3 SECTION</a>
+          <a href="#vikram-hop" class="next-rec">NEXT: 03. VIKRAM HOP &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 03 -->
+    <article id="vikram-hop" class="story-panel theme-success">
+      <div class="story-visual">
+        <img src="https://c.ndtvimg.com/2023-08/amdhuusk_pragyan-rover-clicked-an-image-of-vikram-lander-twitter_625x300_30_August_23.jpg" alt="Vikram Hop Experiment">
+        <span class="visual-number">RECORD 03 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">CHANDRAYAAN-3 • BONUS MANEUVER</span>
+        <h2>VIKRAM HOP &amp; ORBITAL RETURN</h2>
+        <p>
+          With surplus propellant remaining after a textbook landing, ISRO commanded Vikram to fire its engines again on September 3, 2023. The lander lifted roughly 40 cm off the lunar surface, translated sideways by 30–40 cm, and landed safely a second time—demonstrating crucial ascent capability for future lunar sample-return and crewed missions.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>HOP HEIGHT:</span> ~40 cm Lunar Ascent</div>
+          <div class="hl-pill"><span>IMPACT:</span> Proved Sample-Return Tech</div>
+        </div>
+        <div class="story-nav">
+          <a href="moon_missions.html#success">&larr; CHANDRAYAAN-3 SECTION</a>
+          <a href="#ch1-overheat" class="next-rec">NEXT: 04. 2009 SENSOR LOSS &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 04 -->
+    <article id="ch1-overheat" class="story-panel reverse theme-setback">
+      <div class="story-visual">
+        <img src="https://cdn.mos.cms.futurecdn.net/pTtaCqHnTB7PS55DAD7kER-620-80.jpg" alt="Chandrayaan-1 Orbiter">
+        <span class="visual-number">RECORD 04 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">SETBACK • AUGUST 2009</span>
+        <h2>2009 STAR-SENSOR OVERHEATING</h2>
+        <p>
+          Chandrayaan-1 revolutionized lunar science in 2008, but unexpected thermal radiation reflected from the Moon’s surface pushed internal temperatures above design limits. Both star-tracker orientation sensors failed in mid-2009, forcing engineers to navigate using backup gyroscopes until radio contact abruptly ceased on August 28, 2009—after 312 days in orbit.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>MISSION LIFESPAN:</span> 312 Days (of 2 Years)</div>
+          <div class="hl-pill"><span>CAUSE:</span> Lunar Thermal Overload</div>
+        </div>
+        <div class="story-nav">
+          <a href="moon_missions.html#setback">&larr; SETBACKS SECTION</a>
+          <a href="#ch2-anomaly" class="next-rec">NEXT: 05. 2.1 KM ANOMALY &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 05 -->
+    <article id="ch2-anomaly" class="story-panel theme-setback">
+      <div class="story-visual">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSzIVdtG0DPJqzZFNNJl2Nv3hMn30jeBCrH2-hVziaNWw&s=10" alt="Chandrayaan-2 2.1 km Descent">
+        <span class="visual-number">RECORD 05 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">SETBACK • SEPTEMBER 7, 2019</span>
+        <h2>2.1 KM BRAKING ANOMALY</h2>
+        <p>
+          During Chandrayaan-2’s powered descent in September 2019, five liquid engines generated slightly higher thrust than modeled during the rough-braking phase. As software tried to correct the attitude errors within tight limits, Vikram rotated faster than its control loop could stabilize—losing telemetry at just 2.1 kilometers above the lunar surface.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>ALTITUDE:</span> 2.1 km Above Surface</div>
+          <div class="hl-pill"><span>SILVER LINING:</span> Orbiter Still Active Today</div>
+        </div>
+        <div class="story-nav">
+          <a href="moon_missions.html#setback">&larr; SETBACKS SECTION</a>
+          <a href="#failure-design" class="next-rec">NEXT: 06. FAILURE REDESIGN &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 06 -->
+    <article id="failure-design" class="story-panel reverse theme-setback">
+      <div class="story-visual">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTh0hStKIWYh-04eD11EcG6-8kRkc93Od_aGUrkm5zI_jmYgzm4QG4gUrM&s=10" alt="Chandrayaan-3 Reinforced Lander">
+        <span class="visual-number">RECORD 06 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">REDESIGN • FAILURE-BASED ENGINEERING</span>
+        <h2>FAILURE-BASED REDESIGN</h2>
+        <p>
+          Rather than ask "what needs to go right," ISRO redesigned Chandrayaan-3 around "what could go wrong." Engineers removed the central fifth thruster, strengthened Vikram’s legs to survive touchdowns up to 3 m/s, expanded the landing target zone 40-fold (to 4 km × 2.4 km), added a Laser Doppler Velocimeter, and wrapped all four sides in solar panels.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>LANDING ZONE:</span> Expanded 40x</div>
+          <div class="hl-pill"><span>IMPACT TOLERANCE:</span> Up to 3 m/s</div>
+        </div>
+        <div class="story-nav">
+          <a href="moon_missions.html#setback">&larr; SETBACKS SECTION</a>
+          <a href="#lunar-water" class="next-rec">NEXT: 07. WATER ON MOON &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 07 -->
+    <article id="lunar-water" class="story-panel theme-facts">
+      <div class="story-visual">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdYakAeqoiwhlhbXxMzX6VYmigTMdP8TATehvmQcwr4J4IWrd0GcGTn6U&s=10" alt="Water Discovery on the Moon">
+        <span class="visual-number">RECORD 07 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">LUNAR CURIOSITY • HISTORIC DISCOVERY</span>
+        <h2>WATER MOLECULES ON THE MOON</h2>
+        <p>
+          For decades after Apollo, scientists assumed the Moon was completely dry. In 2008–2009, Chandrayaan-1’s Moon Impact Probe and NASA’s Moon Mineralogy Mapper (M3) aboard the spacecraft detected unmistakable absorption signatures of hydroxyl (OH) and water molecules (H₂O) locked inside polar lunar soil—rewriting lunar textbooks worldwide.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>MISSION:</span> Chandrayaan-1 (2008)</div>
+          <div class="hl-pill"><span>IMPACT:</span> Proved Polar Water Ice Exists</div>
+        </div>
+        <div class="story-nav">
+          <a href="moon_missions.html#facts">&larr; LUNAR FACTS SECTION</a>
+          <a href="#cold-traps" class="next-rec">NEXT: 08. -230°C SHADOWS &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 08 -->
+    <article id="cold-traps" class="story-panel reverse theme-facts">
+      <div class="story-visual">
+        <img src="https://www.lpi.usra.edu/lunar/lunar-south-pole-atlas/images/300dpi/3D_Shackleton-Henson-Ridge_Annotated.jpg" alt="Lunar South Pole Shadow Craters">
+        <span class="visual-number">RECORD 08 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">LUNAR CURIOSITY • COLD TRAPS</span>
+        <h2>-230°C ETERNAL SHADOW CRATERS</h2>
+        <p>
+          Because the Moon’s axis tilts by only 1.5 degrees, sunlight skims horizontally across its poles. Deep crater basins near the lunar south pole never receive a single ray of direct sunlight—creating permanent "cold traps" at -230°C where ancient water ice and volatile gases remain frozen for billions of years, making it prime real estate for future lunar bases.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>TEMPERATURE:</span> Down to -230°C</div>
+          <div class="hl-pill"><span>VALUE:</span> Rocket Fuel &amp; Oxygen Source</div>
+        </div>
+        <div class="story-nav">
+          <a href="moon_missions.html#facts">&larr; LUNAR FACTS SECTION</a>
+          <a href="#lunar-night" class="next-rec">NEXT: 09. 14-DAY NIGHT &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- CARD 09 -->
+    <article id="lunar-night" class="story-panel theme-facts">
+      <div class="story-visual">
+        <img src="https://cdn.mos.cms.futurecdn.net/v2/t:31,l:0,cw:600,ch:337,q:80,w:600/SpksiPZzxeCy2LcDT24Ei6.jpg" alt="14-Day Lunar Night">
+        <span class="visual-number">RECORD 09 / 09</span>
+      </div>
+      <div class="story-content">
+        <span class="story-badge">LUNAR CURIOSITY • EXTREME CYCLE</span>
+        <h2>14-DAY LUNAR NIGHT FREEZE</h2>
+        <p>
+          The Moon takes roughly 28 Earth days to spin once on its axis—meaning daylight lasts 14 continuous Earth days, followed by 14 Earth days of pitch-black night. Without an atmosphere to trap warmth, surface temperatures plummet from +100°C at lunar noon to -180°C at night, freezing solar-powered electronics like Vikram and Pragyan into permanent hibernation.
+        </p>
+        <div class="story-highlights">
+          <div class="hl-pill"><span>DAY / NIGHT:</span> 14 Earth Days Each</div>
+          <div class="hl-pill"><span>TEMP SWING:</span> +100°C to -180°C</div>
+        </div>
+        <div class="story-nav">
+          <a href="moon_missions.html#facts">&larr; LUNAR FACTS SECTION</a>
+          <a href="04_moon.html" class="next-rec">FINISH CHAPTER: MOON HOME &rarr;</a>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <footer class="page-footer">
+    <div class="footer-links">
+      <a href="#top" class="top-btn">&uarr; BACK TO TOP</a>
+      <a href="moon_missions.html" class="top-btn">LUNAR CHRONICLES</a>
+      <a href="04_moon.html" class="top-btn">MOON OVERVIEW</a>
+    </div>
+    BEYOND — AN ISRO ODYSSEY • DOCUMENTING INDIA'S DEEP SPACE VOYAGES
+  </footer>
+
+</body>
+</html>
